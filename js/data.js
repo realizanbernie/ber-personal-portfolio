@@ -1,5 +1,5 @@
 // Edit your contact details and projects here
-const EMAIL="",LINKS={GitHub:"",LinkedIn:""}; // add your real accounts here
+const EMAIL="realizanbernie6@gmail.com",LINKS={GitHub:"https://github.com/realizanbernie"};
 const P=[];
 const add=(cat,s)=>s.split(';').forEach(x=>{const[n,d]=x.split('|');P.push({n,d,cat,status:'Status not yet verified'})});
 add('AI and intelligent systems','BER Terminal AI|AI help inside the terminal.;BER Local AI|Local language model experiments on own hardware.;BER AI Website Builder|Concept for AI-assisted site creation.;BER MindOS|Self-hosted personal productivity system.;BER FTTH AI Customer Support|Support assistant for fiber subscribers.;BER Mail Voice Assistant|Voice interaction with email.;BER AI Knowledge Base|Searchable technical knowledge.;BER AI Project Intelligence|Insight across project information.;BER AI Project Manager|AI-assisted planning and tracking.');
@@ -14,3 +14,16 @@ const DEEP={
 'BER Local AI':['Local language model experimentation.','Termux, llama-server, local API, Python integration, local knowledge database, hybrid AI architecture.'],
 'BER Fiber Planner':['Fiber network planning and engineering software.','FTTH planning, topology, subscriber distribution, infrastructure visualization, calculations, mapping.'],
 'HONOR 200 + Orange Pi Distributed System':['A phone and affordable board as cooperating nodes.','Remote control, SSH, monitoring, device communication, distributed workloads.']};
+
+/*
+ * Detail fields are intentionally empty until verified project facts, screenshots,
+ * and individual repository URLs are supplied. The interface renders clear placeholders.
+ */
+const PROJECT_DETAILS={
+  'BER Independent PPPoE Platform':{problem:'',built:'',tools:[],learned:'',nextStep:'',screenshot:'',repo:''},
+  'BER COMMAND CENTER':{problem:'',built:'',tools:[],learned:'',nextStep:'',screenshot:'',repo:''},
+  'BER Local AI':{problem:'',built:'',tools:[],learned:'',nextStep:'',screenshot:'',repo:''},
+  'BER Fiber Planner':{problem:'',built:'',tools:[],learned:'',nextStep:'',screenshot:'',repo:''},
+  'HONOR 200 + Orange Pi Distributed System':{problem:'',built:'',tools:[],learned:'',nextStep:'',screenshot:'',repo:''}
+};
+const LAB_LOG=[];
