@@ -9,19 +9,6 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;
 const row = (heading, body, meta='') => `<div class="row"><b>${escapeHTML(heading)}</b><div>${body}</div>${meta ? `<small>${escapeHTML(meta)}</small>` : ''}</div>`;
 const rows = items => items.map(item => row(...item.split('|'))).join('');
 const projectList = items => items.length ? `<div class="project-grid">${items.map(project => `<a class="project-card" href="#project-${P.indexOf(project)}"><span class="project-card-kicker">${escapeHTML(project.cat)}</span><h3>${escapeHTML(project.n)}</h3><p>${escapeHTML(project.d)}</p><span class="project-tags">${(project.tags&&project.tags.length)?project.tags.map(tag=>`<span class="tag">${escapeHTML(tag)}</span>`).join(''):'<span class="tag tag-placeholder">Tech tags not provided yet</span>'}</span><span class="project-card-link">Explore project <span aria-hidden="true">↗</span></span></a>`).join('')}</div>` : '<p class="empty-state">No matching projects. Try another search or category.</p>';
-const topicCards = [
-  {title:'AI and intelligent systems',desc:'Running and integrating models.',cat:'AI and intelligent systems',art:'M12 3l2 6 6 3-6 2-2 7-2-7-6-2 6-3z'},
-  {title:'Networking and telecommunications',desc:'Routing, fiber and ISP design.',cat:'Networking and telecommunications',art:'M5 12a10 10 0 0114 0M8 15a6 6 0 018 0M12 19h.01'},
-  {title:'Software engineering',desc:'Web apps, programming and tools.',cat:'Software applications',art:'M8 7l-5 5 5 5M16 7l5 5-5 5'},
-  {title:'Linux and infrastructure',desc:'Servers, operating systems and remote access.',cat:'Operating systems and tools',art:'M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01'},
-  {title:'Cybersecurity and research',desc:'Authorized discovery and hardening.',cat:'Cybersecurity and research',art:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'},
-  {title:'Hardware and distributed computing',desc:'Small boards and connected devices.',cat:'Hardware and distributed computing',art:'M7 7h10v10H7zM10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3'}
-];
-const featured = P.filter(project => Object.hasOwn(DEEP, project.n));
-const carouselItems = [
-  ...topicCards.map(topic => ({kind:'topic',title:topic.title,desc:topic.desc,art:topic.art,category:topic.cat})),
-  ...featured.map(project => ({kind:'project',title:project.n,desc:project.d,art:'M4 7h16M7 4v6M17 4v6M5 20h14a2 2 0 002-2v-7H3v7a2 2 0 002 2z',project}))
-];
 const iconPaths = {
   home:'M3 11l9-8 9 8M5 10v10h14V10',about:'M12 12a4 4 0 100-8 4 4 0 000 8M4 21c0-4 4-6 8-6s8 2 8 6',
   projects:'M3 6h6l2 2h10v11H3z',expertise:'M4 17l6-5-6-5M12 19h8',experience:'M4 8h16v12H4zM9 8V4h6v4',
@@ -64,65 +51,8 @@ const V = {
 };
 function filteredProjects() { return P.filter(project => (project.n+' '+project.d+' '+project.cat+' '+(project.tags||[]).join(' ')).toLowerCase().includes(filters.q.toLowerCase()) && (!filters.c || project.cat===filters.c)); }
 function drawProjects() { const results=filteredProjects(); $('#list').innerHTML=projectList(results); $('#count').textContent=`Showing ${results.length} of ${P.length} projects`; document.querySelectorAll('.chips button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.c===filters.c))); }
-function showPanel(item) {
-  closePanel();
-  let content='';
-  if(item.kind==='topic') {
-    const list=P.filter(project=>project.cat===item.category);
-    content=`<p>${escapeHTML(item.desc)}</p><h3>Projects in this topic</h3>${projectList(list)}`;
-  } else {
-    const project=item.project, detail=DEEP[project.n];
-    content=`<p>${escapeHTML(project.d)}</p>${row('Category and status',escapeHTML(project.cat+', '+project.status))}${detail ? row('Overview',escapeHTML(detail[0]))+row('Architecture and technologies',escapeHTML(detail[1])) : ''}${row('Challenges, progress and next steps','Not yet documented.')}${row('Repository, documentation and screenshots','Not yet published.')}<a class="btn primary" href="#project-${P.indexOf(project)}" data-panel-nav>Open project page</a>`;
-  }
-  const backdrop=document.createElement('div'); backdrop.className='panel-backdrop'; backdrop.id='detail-backdrop'; backdrop.innerHTML=`<section class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title"><button class="panel-close" type="button" aria-label="Close details">×</button><p class="eyebrow">Explore</p><h2 id="panel-title">${escapeHTML(item.title)}</h2>${content}</section>`;
-  document.body.append(backdrop); $('.panel-close',backdrop).focus();
-  backdrop.addEventListener('click',event=>{ if(event.target===backdrop) closePanel(); });
-  $('.panel-close',backdrop).addEventListener('click',closePanel);
-  backdrop.addEventListener('keydown',event=>{ if(event.key==='Escape') closePanel(); });
-  $('[data-panel-nav]',backdrop)?.addEventListener('click',closePanel);
-}
-function closePanel() { $('#detail-backdrop')?.remove(); }
-function renderCarousel() {
-  const track=$('#carousel-track'); if(!track) return;
-  const cardsHTML=carouselItems.map((item,index)=>`<button class="carousel-card" type="button" data-card-index="${index}" aria-label="Open details for ${escapeHTML(item.title)}"><span class="art">${icon(item.art)}</span><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.desc)}</small></button>`).join('');
-  track.innerHTML=`<div class="carousel-group">${cardsHTML}</div><div class="carousel-group" aria-hidden="true">${cardsHTML.replaceAll(' type="button"',' type="button" tabindex="-1"')}</div>`;
-  const shell=$('#feature-carousel'); let pointerStart=null, suppressClick=false, offset=0;
-  const pause=()=>shell.classList.add('is-paused');
-  const resume=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){track.style.transform='';shell.classList.remove('is-paused');}};
-  const readOffset=()=>{const matrix=new DOMMatrixReadOnly(getComputedStyle(track).transform);return matrix.m41||0;};
-  const moveBy=amount=>{pause();offset=readOffset()+amount;track.style.transform=`translateX(${offset}px)`;window.clearTimeout(track._resumeTimer);track._resumeTimer=window.setTimeout(resume,900);};
-  $('#carousel-prev').onclick=()=>moveBy(306);
-  $('#carousel-next').onclick=()=>moveBy(-306);
-  shell.addEventListener('pointerdown',event=>{pause();shell.setPointerCapture?.(event.pointerId);offset=readOffset();pointerStart={x:event.clientX,y:event.clientY,id:event.pointerId,offset};suppressClick=false;});
-  shell.addEventListener('pointermove',event=>{if(!pointerStart||event.pointerId!==pointerStart.id)return;const dx=event.clientX-pointerStart.x;if(Math.abs(dx)>5){track.style.transform=`translateX(${pointerStart.offset+dx}px)`;suppressClick=true;}});
-  shell.addEventListener('pointerup',event=>{if(!pointerStart)return;const distance=Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y);if(distance>9){offset=pointerStart.offset+(event.clientX-pointerStart.x);track.style.transform=`translateX(${offset}px)`;suppressClick=true;}pointerStart=null;window.clearTimeout(track._resumeTimer);track._resumeTimer=window.setTimeout(resume,1200);});
-  shell.addEventListener('pointercancel',()=>{pointerStart=null;suppressClick=true;window.clearTimeout(track._resumeTimer);track._resumeTimer=window.setTimeout(resume,500);});
-  shell.addEventListener('pointerleave',()=>{if(!pointerStart&&!shell.matches(':focus-within'))resume();});
-  shell.addEventListener('focusout',()=>{window.setTimeout(()=>{if(!shell.matches(':hover')&&!shell.matches(':focus-within'))resume();},0);});
-  shell.addEventListener('click',event=>{const card=event.target.closest('.carousel-card');if(!card)return;if(suppressClick){suppressClick=false;event.preventDefault();return;}showPanel(carouselItems[Number(card.dataset.cardIndex)]);});
-  shell.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();moveBy(event.key==='ArrowRight'?-306:306);const cards=[...track.querySelectorAll('.carousel-group:first-child .carousel-card')];const current=cards.indexOf(document.activeElement);cards[Math.max(0,Math.min(cards.length-1,current+(event.key==='ArrowRight'?1:-1)))].focus();}});
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)pause();
-}
-
-function initShowcase(){
-  const hero=$('#showcase-hero');if(!hero)return;
-  const slides=[...hero.querySelectorAll('.showcase-slide')],dots=[...hero.querySelectorAll('[data-slide]')];
-  let active=0,timer=null;
-  const show=index=>{
-    active=(index+slides.length)%slides.length;
-    slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===active));
-    dots.forEach((dot,i)=>{if(i===active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
-  };
-  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
-  const start=()=>{stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden)timer=setInterval(()=>show(active+1),7200);};
-  dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.slide));start();}));
-  hero.addEventListener('pointerenter',stop);hero.addEventListener('pointerleave',start);
-  hero.addEventListener('focusin',stop);hero.addEventListener('focusout',()=>setTimeout(()=>{if(!hero.matches(':focus-within'))start();},0));
-  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
-  show(0);start();
-}
 function initReveal(){
-  const items=app.querySelectorAll('.home-section,.section-heading,.row,.closing-panel,.showcase-hero');
+  const items=app.querySelectorAll('.home-section,.section-heading,.project-card,.lab-preview,.hero-console,.detail-section');
   items.forEach((item,index)=>{item.classList.add('reveal-item');item.style.setProperty('--reveal-delay',Math.min(index%6,5)*65+'ms');});
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(item=>item.classList.add('is-visible'));return;}
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -131,7 +61,6 @@ function initReveal(){
   items.forEach(item=>observer.observe(item));
 }
 function render() {
-  closePanel();
   const hash=location.hash.slice(1)||'home'; const match=hash.match(/^project-(\d+)$/); const project=match&&P[Number(match[1])];
   if(project) {
     const note=DEEP[project.n],detail=PROJECT_DETAILS[project.n]||{};
@@ -151,7 +80,6 @@ function render() {
   }
   document.querySelectorAll('[data-category]').forEach(link=>link.addEventListener('click',()=>{filters={q:'',c:link.dataset.category};syncFilterURL();}));
   if($('#copy')) $('#copy').onclick=()=>navigator.clipboard.writeText(EMAIL).then(()=>$('#ok').textContent='Copied',()=>$('#ok').textContent='Copy failed');
-  if(hash==='home'){renderCarousel();initShowcase();}
   initReveal();
   app.focus({preventScroll:true}); window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
