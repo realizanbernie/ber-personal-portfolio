@@ -2,7 +2,8 @@ const $ = (selector, root=document) => root.querySelector(selector);
 const app = $('#app');
 const CATS = [...new Set(P.map(project => project.cat))];
 // DEEP is defined in js/data.js and shared by the page scripts.
-let filters = { q:'', c:'', s:'' };
+const initialParams = new URLSearchParams(location.search);
+let filters = { q:initialParams.get('q')||'', c:initialParams.get('category')||'' };
 const icon = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const row = (heading, body, meta='') => `<div class="row"><b>${escapeHTML(heading)}</b><div>${body}</div>${meta ? `<small>${escapeHTML(meta)}</small>` : ''}</div>`;
@@ -28,6 +29,8 @@ const iconPaths = {
   recognition:'M12 14a6 6 0 100-12 6 6 0 000 12M8 13l-2 9 6-3 6 3-2-9',contact:'M3 6h18v13H3zM3 7l9 7 9-7'
 };
 const H = (title, content) => `<h1>${title}</h1>${content}`;
+const fieldValue = value => value ? escapeHTML(value) : '<span class="placeholder">Not provided yet.</span>';
+function syncFilterURL(){const params=new URLSearchParams(location.search);filters.q?params.set('q',filters.q):params.delete('q');filters.c?params.set('category',filters.c):params.delete('category');const query=params.toString();history.replaceState(null,'',`${location.pathname}${query?'?'+query:''}${location.hash}`);}
 const V = {
   home: () => `<section class="hero-console" aria-labelledby="hero-title">
     <div class="hero-console-copy">
@@ -50,15 +53,16 @@ const V = {
   </section>`,
 
   about: () => H('About me', `<p>I'm BER, an independent technology enthusiast from the Philippines, born January 10, 2004. I explore Linux, networking, programming, AI, embedded computing and automation, and I like learning how the parts work together.</p><h2>Education</h2>${row('High school graduate','I briefly attended college (five days), then chose to learn independently through hands-on projects.')}<h2>How I learn and where I'm headed</h2><p>Curiosity, experiments, failure, troubleshooting and steady improvement. My direction is turning BER projects into practical tools that join these disciplines.</p>`),
-  projects: () => H('Projects', `<div class="tools"><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"><select id="s" aria-label="Status"><option value="">All statuses</option>${['Completed','Working Prototype','In Development','Experimental','Research','Planned','Archived','Status not yet verified'].map(status => `<option>${status}</option>`).join('')}</select><button id="clear" type="button">Clear filters</button></div><div class="chips"><button data-c="">All (${P.length})</button>${CATS.map(category => `<button data-c="${escapeHTML(category)}">${escapeHTML(category)} (${P.filter(project => project.cat===category).length})</button>`).join('')}</div><p id="count" role="status" aria-live="polite"></p><div id="list"></div>`),
+  projects: () => H('Projects', `<p>Search and category filters can be shared through the page URL. Project status is intentionally hidden until verified.</p><div class="tools"><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"><button id="clear" type="button">Clear filters</button></div><div class="chips" aria-label="Filter by category"><button data-c="">All (${P.length})</button>${CATS.map(category => `<button data-c="${escapeHTML(category)}">${escapeHTML(category)} (${P.filter(project => project.cat===category).length})</button>`).join('')}</div><p id="count" role="status" aria-live="polite"></p><div id="list"></div>`),
   expertise: () => H('Technical expertise', `<p>These are areas of study and use, not certified or expert ratings.</p>${rows(['Networking|MikroTik RouterOS, VLAN, PPPoE, RADIUS, FTTH, EPON/GPON concepts, multi-WAN, troubleshooting','Operating systems|Ubuntu, Linux, Termux, Armbian, Kali, ARM','Programming|Python, JavaScript, TypeScript, Node.js, React, FastAPI, Express','Databases|PostgreSQL, Prisma, Supabase','Infrastructure|Docker, Linux servers, SSH, Tailscale, Nginx','AI|Ollama, llama.cpp, local models, AI-assisted automation','Security|Nmap, discovery, firewall concepts, secure remote access, Linux security'])}`),
   experience: () => H('Experience', `<p>Self-directed technical practice, not employment. Outcomes and unfinished work will be added per item.</p>${rows(['Linux and Ubuntu|Installing and managing environments.','Orange Pi and Armbian|Single-board experiments.','Kali ARMHF|Setting up a security environment on ARM.','Local AI runtimes|Running models locally.','BER Local AI|Building a local assistant.','Tailscale|Remote networking between devices.','Monitoring agent|Python, distributed nodes.','Network discovery|Finding and mapping devices.','MikroTik and FTTH|Infrastructure planning.','BER LAN CHESS|Direct debugging.','App development|React, Node.js and Python.','Docker and PostgreSQL|Database-backed apps.'])}`),
   research: () => H('Research and ideas', ['Distributed computing|Idle small devices|Share work across nodes|Network overhead','Local AI infrastructure|Cloud dependence|Self-hosted models|Limited memory','ISP automation|Manual setup errors|Templated configuration|Safe rollback','Network management|Vendor lock-in|Open tooling|Device differences','Portable computing and ARM servers|Power and cost|Small ARM boards|Performance','Embedded electronics and wireless audio|Wired speakers|ESP8266 streaming|Keeping zones in sync','Solar-powered computing|Power interruptions|Solar and battery supply|Sizing capacity','Network caching|Repeated downloads|Local cache|Encrypted traffic limits caching','AI-assisted infrastructure|Slow diagnosis|AI suggestions with human approval|Wrong advice'].map(item => { const [name,problem,proposal,challenge]=item.split('|'); return row(name,`Problem: ${problem}. Proposal: ${proposal}. Challenge: ${challenge}. Next experiment: build a small test and record results.`,'Research'); }).join('')),
   journey: () => H('Development journey', `<p>November 2026 to January 2027: growing system architecture thinking, more hands-on Linux and terminal work, local AI experiments, distributed computing concepts, ISP platform architecture, debugging and project consolidation.</p><h2>What I am working to improve</h2><p>Programming fundamentals, networking depth, Linux administration, software architecture, testing, cybersecurity, documentation, finishing projects, communication and business development.</p>`),
   recognition: () => H('Recognition', `<p>Personal portfolio recognitions, not official awards or certifications.</p>${rows(['Systems Connector|Joining different technologies.','Independent Learner|Learning by self-direction.','Persistent Experimenter|Trying again after failure.','Infrastructure Explorer|Studying how networks and servers fit.','Creative Architecture|Designing system concepts.','Continuous Improvement|Refining skills and projects.'])}<p>My objective is to understand, connect and build systems that solve real problems.</p>`),
-  contact: () => H('Contact', (EMAIL ? `<p><a href="mailto:${escapeHTML(EMAIL)}">${escapeHTML(EMAIL)}</a> <button id="copy" type="button">Copy email</button> <span id="ok" role="status"></span></p>` : '<p>Email: coming soon.</p>') + Object.entries(LINKS).map(([label,url]) => `<p>${url ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>` : `${escapeHTML(label)}: coming soon`}</p>`).join(''))
+  'lab-log': () => H('Experiments / Lab Log', `<p>A record of dated questions, methods and observed results. No experiment entries have been supplied yet.</p>${LAB_LOG.length ? `<div class="lab-log-list">${LAB_LOG.map(entry => `<article class="lab-entry"><time>${escapeHTML(entry.date)}</time><h2>${escapeHTML(entry.question)}</h2><dl><dt>Method</dt><dd>${escapeHTML(entry.method)}</dd><dt>Result</dt><dd>${escapeHTML(entry.result)}</dd></dl></article>`).join('')}</div>` : '<div class="lab-empty"><span class="eyebrow">Awaiting verified notes</span><h2>First experiment not yet recorded</h2><p>Entries will be added when the date, question, method and result are available.</p><div class="lab-empty-fields"><span>Date <b>Not provided</b></span><span>Question <b>Not provided</b></span><span>Method <b>Not provided</b></span><span>Result <b>Not provided</b></span></div></div>'}`),
+  contact: () => H('Contact', `<p>For technical discussions and project collaboration, use the contact details below.</p><div class="contact-links">${EMAIL ? `<a class="contact-card" href="mailto:${escapeHTML(EMAIL)}"><span>Email</span><strong>${escapeHTML(EMAIL)}</strong></a>` : ''}${Object.entries(LINKS).filter(([,url])=>url).map(([label,url])=>`<a class="contact-card" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHTML(label)}</span><strong>Open profile ↗</strong></a>`).join('')}</div>`)
 };
-function filteredProjects() { return P.filter(project => (project.n+' '+project.d).toLowerCase().includes(filters.q.toLowerCase()) && (!filters.c || project.cat===filters.c) && (!filters.s || project.status===filters.s)); }
+function filteredProjects() { return P.filter(project => (project.n+' '+project.d+' '+project.cat+' '+(project.tags||[]).join(' ')).toLowerCase().includes(filters.q.toLowerCase()) && (!filters.c || project.cat===filters.c)); }
 function drawProjects() { const results=filteredProjects(); $('#list').innerHTML=projectList(results); $('#count').textContent=`Showing ${results.length} of ${P.length} projects`; document.querySelectorAll('.chips button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.c===filters.c))); }
 function showPanel(item) {
   closePanel();
@@ -130,26 +134,29 @@ function render() {
   closePanel();
   const hash=location.hash.slice(1)||'home'; const match=hash.match(/^project-(\d+)$/); const project=match&&P[Number(match[1])];
   if(project) {
-    const detail=DEEP[project.n];
-    app.innerHTML=H(escapeHTML(project.n),`<a class="btn subtle" href="#projects">Back to projects</a>${row('Overview',escapeHTML(detail?detail[0]:project.d),escapeHTML(project.cat+', '+project.status))}${detail?row('Architecture and technologies',escapeHTML(detail[1])):''}${row('Challenges, progress and next steps','Not yet documented.')}${row('Repository, documentation and screenshots','Not yet published.')}${Number(match[1])>0?`<a class="btn subtle" href="#project-${Number(match[1])-1}">Previous project</a>`:''}${Number(match[1])<P.length-1?`<a class="btn primary" href="#project-${Number(match[1])+1}">Next project</a>`:''}`);
+    const note=DEEP[project.n],detail=PROJECT_DETAILS[project.n]||{};
+    const placeholder='<span class="placeholder">Not provided yet — add verified project information.</span>';
+    const screenshot=detail.screenshot? `<img class="project-screenshot" src="${escapeHTML(detail.screenshot)}" alt="Screenshot of ${escapeHTML(project.n)}">` : `<div class="screenshot-placeholder">Project screenshot not supplied yet</div>`;
+    app.innerHTML=H(escapeHTML(project.n),`<a class="btn subtle" href="#projects">← Back to projects</a><p class="project-intro">${escapeHTML(project.d)}</p><p class="project-category">${escapeHTML(project.cat)}</p><div class="detail-sections"><section class="detail-section"><h2>Problem</h2><p>${fieldValue(detail.problem)}</p></section><section class="detail-section"><h2>What I built</h2><p>${fieldValue(detail.built)}</p></section><section class="detail-section"><h2>Existing project notes</h2><p>${escapeHTML(note?note[0]:project.d)}</p>${note?`<p>${escapeHTML(note[1])}</p>`:''}</section><section class="detail-section"><h2>Tools and technologies</h2>${detail.tools&&detail.tools.length?`<div class="project-tags">${detail.tools.map(tool=>`<span class="tag">${escapeHTML(tool)}</span>`).join('')}</div>`:placeholder}</section><section class="detail-section"><h2>What I learned</h2><p>${fieldValue(detail.learned)}</p></section><section class="detail-section"><h2>Next step</h2><p>${fieldValue(detail.nextStep)}</p></section><section class="detail-section"><h2>Screenshot</h2>${screenshot}</section><section class="detail-section"><h2>Repository</h2>${detail.repo?`<a href="${escapeHTML(detail.repo)}" target="_blank" rel="noopener noreferrer">Open project repository ↗</a>`:placeholder}</section></div>`);
   } else app.innerHTML=V[hash]?V[hash]():H('Page not found','<p><a href="#home">Go to the home page</a></p>');
   document.title=project?`${project.n} | BerEalIzan`:`${hash==='home'?'BerEalIzan':hash[0].toUpperCase()+hash.slice(1)} | BerEalIzan`;
   document.querySelectorAll('#site-nav a').forEach(link=>link.hash==='#'+(project?'projects':hash)?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));
   $('#site-nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded','false'); $('#menu').setAttribute('aria-label','Open navigation');
   if($('#q')) {
-    $('#q').value=filters.q; $('#s').value=filters.s;
-    $('#q').oninput=event=>{filters.q=event.target.value;drawProjects();}; $('#s').onchange=event=>{filters.s=event.target.value;drawProjects();};
-    document.querySelectorAll('.chips button').forEach(button=>button.onclick=()=>{filters.c=button.dataset.c;drawProjects();});
-    $('#clear').onclick=()=>{filters={q:'',c:'',s:''};$('#q').value='';$('#s').value='';drawProjects();}; drawProjects();
+    $('#q').value=filters.q;
+    $('#q').oninput=event=>{filters.q=event.target.value;syncFilterURL();drawProjects();};
+    document.querySelectorAll('.chips button').forEach(button=>button.onclick=()=>{filters.c=button.dataset.c;syncFilterURL();drawProjects();});
+    $('#clear').onclick=()=>{filters={q:'',c:''};syncFilterURL();$('#q').value='';drawProjects();};
+    drawProjects();
   }
-  document.querySelectorAll('[data-category]').forEach(link=>link.addEventListener('click',()=>{filters={q:'',c:link.dataset.category,s:''};}));
+  document.querySelectorAll('[data-category]').forEach(link=>link.addEventListener('click',()=>{filters={q:'',c:link.dataset.category};syncFilterURL();}));
   if($('#copy')) $('#copy').onclick=()=>navigator.clipboard.writeText(EMAIL).then(()=>$('#ok').textContent='Copied',()=>$('#ok').textContent='Copy failed');
   if(hash==='home'){renderCarousel();initShowcase();}
   initReveal();
   app.focus({preventScroll:true}); window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 const nav=$('#site-nav');
-nav.innerHTML=Object.keys(V).map(name=>`<a href="#${name}">${icon(iconPaths[name])}${name[0].toUpperCase()+name.slice(1)}</a>`).join('');
+nav.innerHTML=Object.keys(V).map(name=>`<a href="#${name}">${icon(iconPaths[name]||'M4 4h16v16H4z')}${name.replace(/-/g,' ').replace(/\b\w/g,char=>char.toUpperCase())}</a>`).join('');
 $('#menu').innerHTML=icon('M4 6h16M4 12h16M4 18h16');
 $('#menu').onclick=()=>{const open=nav.classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open));$('#menu').setAttribute('aria-label',open?'Close navigation':'Open navigation');};
 document.addEventListener('pointerdown',event=>{
