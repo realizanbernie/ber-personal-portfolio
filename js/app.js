@@ -1,7 +1,7 @@
 const $ = (selector, root=document) => root.querySelector(selector);
 const app = $('#app');
 const CATS = [...new Set(P.map(project => project.cat))];
-const featured = P.filter(project => Object.hasOwn(DEEP, project.n));
+const featured = P.filter(project => Boolean(DEEP[project.n]));
 // DEEP is defined in js/data.js and shared by the page scripts.
 const initialParams = new URLSearchParams(location.search);
 let filters = { q:initialParams.get('q')||'', c:initialParams.get('category')||'' };
