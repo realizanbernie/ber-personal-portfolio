@@ -641,3 +641,20 @@ body > header,body > main,body > footer { position:relative;z-index:1; }
   animation: none !important;
   transform: none !important;
 }
+
+/* Mobile navigation: compact two-column menu with safe viewport scrolling. */
+@media (max-width:560px) {
+  #site-nav {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:min(340px,calc(100vw - 28px));
+    max-height:min(72vh,560px);
+    max-height:min(72dvh,560px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  #site-nav a { min-width:0; font-size:12px; }
+}
+
+/* Keep both BER orbital rings static at every viewport size. */
+.hero-console-art .console-orbit { animation:none!important; transform:none!important; }
