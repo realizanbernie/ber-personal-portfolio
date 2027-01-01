@@ -31,8 +31,8 @@ const H = (title, content) => `<h1>${title}</h1>${content}`;
 const V = {
   home: () => H('BerEalIzan', `<p class="eyebrow">Independent technology exploration</p><p class="hero-copy">Exploring systems. Engineering possibilities. Building what comes next. I explore where software, networking, AI, infrastructure and hardware meet, and turn ideas into practical systems.</p><div class="hero-actions"><a class="btn primary" href="#projects">Explore my projects</a><a class="btn subtle" href="#journey">Discover my journey</a><a class="btn subtle" href="#contact">Contact me</a></div>
     <h2>Featured projects and topics</h2><p>Explore a selection of projects and technical areas. Tap a card to open its details.</p>
-    <section class="carousel-shell is-paused" id="feature-carousel" aria-label="Featured projects and topics carousel"><div class="carousel-track" id="carousel-track"></div></section>
-    <div class="carousel-controls" aria-label="Carousel controls"><button id="carousel-prev" type="button" aria-label="Previous cards">←</button><button id="carousel-next" type="button" aria-label="Next cards">→</button><button id="carousel-pause" class="pause-control" type="button" aria-pressed="true">Play carousel</button></div>
+    <section class="carousel-shell" id="feature-carousel" aria-label="Featured projects and topics carousel"><div class="carousel-track" id="carousel-track"></div></section>
+    <div class="carousel-controls" aria-label="Carousel controls"><button id="carousel-prev" type="button" aria-label="Previous cards">←</button><button id="carousel-next" type="button" aria-label="Next cards">→</button></div>
     <h2>Explore the portfolio</h2><div class="grid">${topicCards.map(topic => `<a class="row" href="#projects" data-category="${escapeHTML(topic.cat)}">${icon(topic.art)}<b>${escapeHTML(topic.title)}</b><div>${escapeHTML(topic.desc)}</div></a>`).join('')}</div>
     <h2>Featured projects</h2>${projectList(featured)}<h2>Philosophy</h2><p>I don't just want to use technology. I want to understand how it works, discover how systems connect, and build solutions that make technology more accessible and useful.</p>`),
   about: () => H('About me', `<p>I'm BER, an independent technology enthusiast from the Philippines, born January 10, 2004. I explore Linux, networking, programming, AI, embedded computing and automation, and I like learning how the parts work together.</p><h2>Education</h2>${row('High school graduate','I briefly attended college (five days), then chose to learn independently through hands-on projects.')}<h2>How I learn and where I'm headed</h2><p>Curiosity, experiments, failure, troubleshooting and steady improvement. My direction is turning BER projects into practical tools that join these disciplines.</p>`),
@@ -68,24 +68,22 @@ function renderCarousel() {
   const track=$('#carousel-track'); if(!track) return;
   const cardsHTML=carouselItems.map((item,index)=>`<button class="carousel-card" type="button" data-card-index="${index}" aria-label="Open details for ${escapeHTML(item.title)}"><span class="art">${icon(item.art)}</span><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.desc)}</small></button>`).join('');
   track.innerHTML=`<div class="carousel-group">${cardsHTML}</div><div class="carousel-group" aria-hidden="true">${cardsHTML.replaceAll(' type="button"',' type="button" tabindex="-1"')}</div>`;
-  const shell=$('#feature-carousel'); let paused=true, pointerStart=null, suppressClick=false, offset=0;
+  const shell=$('#feature-carousel'); let pointerStart=null, suppressClick=false, offset=0;
+  const pause=()=>shell.classList.add('is-paused');
+  const resume=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){track.style.transform='';shell.classList.remove('is-paused');}};
   const readOffset=()=>{const matrix=new DOMMatrixReadOnly(getComputedStyle(track).transform);return matrix.m41||0;};
-  const setPaused=value=>{paused=value;shell.classList.toggle('is-paused',value);$('#carousel-pause').textContent=value?'Play carousel':'Pause carousel';$('#carousel-pause').setAttribute('aria-pressed',String(value));if(!value){offset=0;track.style.transform='';}};
-  const moveBy=amount=>{setPaused(true);offset=readOffset()+amount;track.style.transform=`translateX(${offset}px)`;};
-  setPaused(true);
-  $('#carousel-pause').onclick=()=>setPaused(!paused);
+  const moveBy=amount=>{pause();offset=readOffset()+amount;track.style.transform=`translateX(${offset}px)`;window.clearTimeout(track._resumeTimer);track._resumeTimer=window.setTimeout(resume,900);};
   $('#carousel-prev').onclick=()=>moveBy(306);
   $('#carousel-next').onclick=()=>moveBy(-306);
-  shell.addEventListener('pointerenter',()=>setPaused(true));
-  shell.addEventListener('focusin',()=>setPaused(true));
-  shell.addEventListener('pointerdown',event=>{setPaused(true);shell.setPointerCapture?.(event.pointerId);offset=readOffset();pointerStart={x:event.clientX,y:event.clientY,id:event.pointerId,offset};suppressClick=false;});
+  shell.addEventListener('pointerdown',event=>{pause();shell.setPointerCapture?.(event.pointerId);offset=readOffset();pointerStart={x:event.clientX,y:event.clientY,id:event.pointerId,offset};suppressClick=false;});
   shell.addEventListener('pointermove',event=>{if(!pointerStart||event.pointerId!==pointerStart.id)return;const dx=event.clientX-pointerStart.x;if(Math.abs(dx)>5){track.style.transform=`translateX(${pointerStart.offset+dx}px)`;suppressClick=true;}});
-  shell.addEventListener('pointerup',event=>{if(!pointerStart)return;const distance=Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y);if(distance>9){offset=pointerStart.offset+(event.clientX-pointerStart.x);track.style.transform=`translateX(${offset}px)`;suppressClick=true;}pointerStart=null;});
-  shell.addEventListener('pointercancel',()=>{pointerStart=null;suppressClick=true;});
+  shell.addEventListener('pointerup',event=>{if(!pointerStart)return;const distance=Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y);if(distance>9){offset=pointerStart.offset+(event.clientX-pointerStart.x);track.style.transform=`translateX(${offset}px)`;suppressClick=true;}pointerStart=null;window.clearTimeout(track._resumeTimer);track._resumeTimer=window.setTimeout(resume,1200);});
+  shell.addEventListener('pointercancel',()=>{pointerStart=null;suppressClick=true;window.clearTimeout(track._resumeTimer);track._resumeTimer=window.setTimeout(resume,500);});
+  shell.addEventListener('pointerleave',()=>{if(!pointerStart&&!shell.matches(':focus-within'))resume();});
+  shell.addEventListener('focusout',()=>{window.setTimeout(()=>{if(!shell.matches(':hover')&&!shell.matches(':focus-within'))resume();},0);});
   shell.addEventListener('click',event=>{const card=event.target.closest('.carousel-card');if(!card)return;if(suppressClick){suppressClick=false;event.preventDefault();return;}showPanel(carouselItems[Number(card.dataset.cardIndex)]);});
   shell.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();moveBy(event.key==='ArrowRight'?-306:306);const cards=[...track.querySelectorAll('.carousel-group:first-child .carousel-card')];const current=cards.indexOf(document.activeElement);cards[Math.max(0,Math.min(cards.length-1,current+(event.key==='ArrowRight'?1:-1)))].focus();}});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)setPaused(true);});
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)setPaused(true);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)pause();
 }
 function render() {
   closePanel();
