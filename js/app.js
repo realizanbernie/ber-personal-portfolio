@@ -7,7 +7,7 @@ const icon = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const row = (heading, body, meta='') => `<div class="row"><b>${escapeHTML(heading)}</b><div>${body}</div>${meta ? `<small>${escapeHTML(meta)}</small>` : ''}</div>`;
 const rows = items => items.map(item => row(...item.split('|'))).join('');
-const projectList = items => items.length ? `<div class="grid">${items.map(project => `<a class="row" href="#project-${P.indexOf(project)}"><b>${escapeHTML(project.n)}</b><div>${escapeHTML(project.d)}</div><small>${escapeHTML(project.cat)}<br>${escapeHTML(project.status)}</small></a>`).join('')}</div>` : '<p>No matching projects. Try another word or press Clear filters.</p>';
+const projectList = items => items.length ? `<div class="project-grid">${items.map(project => `<a class="project-card" href="#project-${P.indexOf(project)}"><span class="project-card-kicker">${escapeHTML(project.cat)}</span><h3>${escapeHTML(project.n)}</h3><p>${escapeHTML(project.d)}</p><span class="project-tags">${(project.tags&&project.tags.length)?project.tags.map(tag=>`<span class="tag">${escapeHTML(tag)}</span>`).join(''):'<span class="tag tag-placeholder">Tech tags not provided yet</span>'}</span><span class="project-card-link">Explore project <span aria-hidden="true">↗</span></span></a>`).join('')}</div>` : '<p class="empty-state">No matching projects. Try another search or category.</p>';
 const topicCards = [
   {title:'AI and intelligent systems',desc:'Running and integrating models.',cat:'AI and intelligent systems',art:'M12 3l2 6 6 3-6 2-2 7-2-7-6-2 6-3z'},
   {title:'Networking and telecommunications',desc:'Routing, fiber and ISP design.',cat:'Networking and telecommunications',art:'M5 12a10 10 0 0114 0M8 15a6 6 0 018 0M12 19h.01'},
@@ -29,33 +29,25 @@ const iconPaths = {
 };
 const H = (title, content) => `<h1>${title}</h1>${content}`;
 const V = {
-  home: () => `<section class="showcase-hero" id="showcase-hero" aria-label="BerEalIzan introduction">
-    <div class="showcase-copy">
-      <p class="eyebrow">Independent technology exploration</p>
-      <div class="showcase-slides" aria-live="polite">
-        <article class="showcase-slide is-active"><span class="slide-index">01 / 03</span><h1>BerEalIzan<span class="hero-period">.</span></h1><h2>Explore systems. Build possibilities.</h2><p>Software, networking, AI, infrastructure and hardware — connected through practical experiments.</p></article>
-        <article class="showcase-slide"><span class="slide-index">02 / 03</span><h1>Think in <em>systems.</em></h1><h2>Understand how technology connects.</h2><p>From Linux and routing to local AI and distributed devices, explore the architecture behind the tools.</p></article>
-        <article class="showcase-slide"><span class="slide-index">03 / 03</span><h1>Build what comes <em>next.</em></h1><h2>Ideas become working projects.</h2><p>Follow the experiments, engineering decisions and ongoing development behind the BER projects.</p></article>
-      </div>
-      <div class="hero-actions"><a class="btn primary" href="#projects">Explore my projects</a><a class="btn subtle" href="#journey">Discover my journey</a><a class="btn subtle" href="#contact">Contact me</a></div>
-      <div class="showcase-pagination" aria-label="Hero slides"><button type="button" data-slide="0" aria-label="Show slide 1" aria-current="true"></button><button type="button" data-slide="1" aria-label="Show slide 2"></button><button type="button" data-slide="2" aria-label="Show slide 3"></button></div>
+  home: () => `<section class="hero-console" aria-labelledby="hero-title">
+    <div class="hero-console-copy">
+      <p class="eyebrow">Independent tech explorer · Philippines</p>
+      <h1 id="hero-title">I’m <span>BerEalIzan.</span></h1>
+      <p class="hero-lede">I explore how software, networks, AI and hardware work together — then turn what I learn into practical experiments and systems.</p>
+      <div class="hero-actions"><a class="btn primary" href="#projects">See projects</a><a class="btn subtle" href="#contact">Contact</a></div>
+      <div class="hero-meta"><span><i></i> Independent technology exploration</span><span>NETWORKS / LINUX / AI / HARDWARE</span></div>
     </div>
-    <div class="showcase-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-core"><span>BER</span><small>ENGINEERING<br/>EXPLORATION</small></div><i class="node node-one"></i><i class="node node-two"></i><i class="node node-three"></i><i class="node node-four"></i><svg class="art-caption-ring" viewBox="0 0 320 320" role="img" aria-label="Connect, explore and build"><defs><path id="ber-caption-circle" d="M 160,160 m -139,0 a 139,139 0 1,1 278,0 a 139,139 0 1,1 -278,0"/></defs><text><textPath href="#ber-caption-circle" startOffset="0%">CONNECT · EXPLORE · BUILD · CONNECT · EXPLORE · BUILD · </textPath></text></svg></div>
-    <div class="hero-bottomline"><span>PHILIPPINES</span><span>INDEPENDENT TECHNOLOGY EXPLORATION</span><span>SCROLL TO EXPLORE ↓</span></div>
+    <div class="hero-console-art" aria-hidden="true"><div class="console-grid"></div><div class="console-orbit orbit-a"></div><div class="console-orbit orbit-b"></div><div class="console-chip"><span>BER</span><small>SYSTEMS LAB</small></div><span class="console-node node-a"></span><span class="console-node node-b"></span><span class="console-node node-c"></span><div class="console-readout"><span>FIELD NOTES</span><b>EXPLORE / TEST / LEARN</b></div></div>
   </section>
-  <section class="home-section">
-    <div class="section-heading"><p class="eyebrow">Selected work</p><h2>Featured projects and topics</h2><p>Explore a selection of projects and technical areas. Select a card to open its details.</p></div>
-    <section class="carousel-shell" id="feature-carousel" aria-label="Featured projects and topics carousel"><div class="carousel-track" id="carousel-track"></div></section>
-    <div class="carousel-controls" aria-label="Carousel controls"><button id="carousel-prev" type="button" aria-label="Previous cards">←</button><button id="carousel-next" type="button" aria-label="Next cards">→</button></div>
+  <section class="home-section" aria-labelledby="featured-title">
+    <div class="section-heading"><p class="eyebrow">Selected work</p><h2 id="featured-title">Projects worth exploring</h2><p>A selection drawn from the projects with existing notes in this portfolio. Details that have not been supplied are clearly marked.</p></div>
+    ${projectList(featured)}
+    <p class="section-more"><a class="text-link" href="#projects">Browse all ${P.length} listed projects ↗</a></p>
   </section>
-  <section class="home-section">
-    <div class="section-heading"><p class="eyebrow">Explore disciplines</p><h2>Where ideas connect</h2><p>A cross-disciplinary view of the technologies and systems being explored.</p></div>
-    <div class="grid topic-grid">${topicCards.map(topic => `<a class="row topic-tile" href="#projects" data-category="${escapeHTML(topic.cat)}">${icon(topic.art)}<b>${escapeHTML(topic.title)}</b><div>${escapeHTML(topic.desc)}</div><span class="tile-link">Explore area ↗</span></a>`).join('')}</div>
-  </section>
-  <section class="home-section">
-    <div class="section-heading"><p class="eyebrow">In development</p><h2>Featured projects</h2></div>${projectList(featured)}
-  </section>
-  <section class="closing-panel"><p class="eyebrow">The approach</p><h2>Understand. Connect. Build.</h2><p>I don't just want to use technology. I want to understand how it works, discover how systems connect, and build solutions that make technology more accessible and useful.</p><a class="btn primary" href="#journey">Explore the journey</a></section>`,
+  <section class="lab-preview" aria-labelledby="lab-preview-title">
+    <div><p class="eyebrow">Experiment log</p><h2 id="lab-preview-title">Curiosity, documented.</h2><p>Questions, methods and observations belong beside the projects. The lab log will show verified experiments as they are documented.</p></div>
+    <a class="btn subtle" href="#lab-log">View lab log</a>
+  </section>`,
 
   about: () => H('About me', `<p>I'm BER, an independent technology enthusiast from the Philippines, born January 10, 2004. I explore Linux, networking, programming, AI, embedded computing and automation, and I like learning how the parts work together.</p><h2>Education</h2>${row('High school graduate','I briefly attended college (five days), then chose to learn independently through hands-on projects.')}<h2>How I learn and where I'm headed</h2><p>Curiosity, experiments, failure, troubleshooting and steady improvement. My direction is turning BER projects into practical tools that join these disciplines.</p>`),
   projects: () => H('Projects', `<div class="tools"><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"><select id="s" aria-label="Status"><option value="">All statuses</option>${['Completed','Working Prototype','In Development','Experimental','Research','Planned','Archived','Status not yet verified'].map(status => `<option>${status}</option>`).join('')}</select><button id="clear" type="button">Clear filters</button></div><div class="chips"><button data-c="">All (${P.length})</button>${CATS.map(category => `<button data-c="${escapeHTML(category)}">${escapeHTML(category)} (${P.filter(project => project.cat===category).length})</button>`).join('')}</div><p id="count" role="status" aria-live="polite"></p><div id="list"></div>`),
