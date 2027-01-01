@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1421"/><stop offset="1" stop-color="#1d2c40"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#d6b36b" stop-opacity=".25"/><stop offset="1" stop-color="#d6b36b" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#9aabc0" stroke-opacity=".08"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<circle cx="925" cy="315" r="310" fill="url(#glow)"/>
+<g fill="none" stroke="#d6b36b" stroke-opacity=".62"><circle cx="920" cy="315" r="188" stroke-width="2"/><circle cx="920" cy="315" r="135" stroke-width="1.5" stroke-dasharray="5 9"/><path d="M920 94V536M699 315h442" stroke-opacity=".18"/></g>
+<g fill="#0e1b2a" stroke="#d6b36b" stroke-width="2"><rect x="833" y="228" width="174" height="174" rx="34" transform="rotate(-8 920 315)"/></g>
+<text x="920" y="326" fill="#e4c77f" font-family="Arial,sans-serif" font-size="74" font-weight="800" text-anchor="middle" letter-spacing="-6">BER</text>
+<text x="920" y="354" fill="#b8c2cf" font-family="monospace" font-size="12" text-anchor="middle" letter-spacing="3">SYSTEMS LAB</text>
+<g fill="#e4c77f"><circle cx="920" cy="127" r="7"/><circle cx="1108" cy="315" r="7"/><circle cx="920" cy="503" r="7"/><circle cx="732" cy="315" r="7"/></g>
+<text x="84" y="150" fill="#d6b36b" font-family="monospace" font-size="16" letter-spacing="5">INDEPENDENT TECH EXPLORER · PHILIPPINES</text>
+<text x="80" y="270" fill="#f4f6f8" font-family="Arial,sans-serif" font-size="92" font-weight="800" letter-spacing="-5">BerEalIzan.</text>
+<text x="88" y="340" fill="#d5dde6" font-family="Arial,sans-serif" font-size="31">Exploring systems. Building possibilities.</text>
+<text x="88" y="400" fill="#aebbc9" font-family="Arial,sans-serif" font-size="21">NETWORKS  /  LINUX  /  AI  /  SOFTWARE  /  HARDWARE</text>
+<path d="M88 490H600" stroke="#d6b36b" stroke-opacity=".55"/>
+<text x="88" y="540" fill="#9caaba" font-family="monospace" font-size="15" letter-spacing="3">CONNECT · EXPLORE · BUILD</text>
+</svg>
