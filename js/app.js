@@ -165,8 +165,10 @@ function requestWeather() {
     fetchWeather();if(weatherRefresh)clearInterval(weatherRefresh);weatherRefresh=setInterval(fetchWeather,15*60*1000);
   },()=>{ $('#use-weather').disabled=false;weatherFallback('Location was denied or unavailable. Using device local time and a clear sky.'); },{enableHighAccuracy:false,timeout:12000,maximumAge:0});
 }
-$('#use-weather').onclick=requestWeather;
-$('#refresh-weather').onclick=()=>{if(weatherEnabled)fetchWeather();else updateDeviceClock();};
+document.addEventListener('click',event=>{
+  if(event.target.closest('#use-weather')) requestWeather();
+  if(event.target.closest('#refresh-weather')) { if(weatherEnabled) fetchWeather(); else updateDeviceClock(); }
+});
 updateDeviceClock();setInterval(updateDeviceClock,1000);
 document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('is-hidden',document.hidden);if(document.hidden&&weatherRefresh){clearInterval(weatherRefresh);weatherRefresh=null;}else if(!document.hidden&&weatherEnabled&&weatherCoords){fetchWeather();weatherRefresh=setInterval(fetchWeather,15*60*1000);}});
 window.addEventListener('hashchange',render);render();
