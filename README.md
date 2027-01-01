@@ -1,67 +1,83 @@
 # BerEalIzan portfolio
 
-A responsive, accessible static portfolio built with plain HTML, CSS and JavaScript. There is no package manager, bundler or build step.
+A mobile-first personal portfolio built with plain HTML, CSS and JavaScript. It is hosted on GitHub Pages and has no framework, package manager, bundler or build step.
 
-## Contents
+## Project structure
 
-- `index.html` — document metadata, navigation shell and background layers
-- `css/style.css` — responsive layout, themes, weather skies, carousel and motion preferences
-- `js/data.js` — existing project catalogue, project notes, navigation icons, contact placeholders
-- `js/app.js` — page routing, project search/filter, featured carousel, detail panel, theme and opt-in weather
-- `.github/workflows/deploy.yml` — GitHub Pages deployment workflow
+- `index.html` — page shell, metadata, navigation and social preview metadata
+- `css/style.css` — responsive science-lab visual system, themes, weather sky, cards and accessibility motion rules
+- `js/data.js` — project catalogue, project-detail placeholders, contact links and lab log data
+- `js/app.js` — hash navigation, project search and category filters, project detail pages, theme and optional weather sky
+- `favicon.svg` — browser icon
+- `social-preview.svg` — Open Graph / social preview artwork
+- `.github/workflows/deploy.yml` — static GitHub Pages deployment and syntax validation
 
 ## Run locally
 
-Open `index.html` in a browser. For the most reliable geolocation testing, use localhost over HTTP:
+No installation or build command is required:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. Browser geolocation normally requires HTTPS or localhost.
+Open `http://localhost:8000`.
 
-## Weather privacy and behavior
+## Contact details
 
-The site does not request location until a visitor selects **Use my weather**. The browser then asks for permission. If permission is granted, the visitor's latitude and longitude are sent directly from the browser to Open-Meteo's forecast endpoint to request `temperature_2m`, `weather_code` and `is_day` with `timezone=auto`. Coordinates are held only in page memory for refreshes and are not written to local storage or sent to this site's server. Weather refreshes every 15 minutes while the page is visible. If permission is denied or a request fails, the site falls back to the device clock and clear-sky background. Open-Meteo is credited in the weather panel.
+The contact page uses the supplied public email address and GitHub profile. Other empty social fields are omitted rather than displayed as dead links.
 
-The manual light/dark control remains available regardless of weather. The weather sky is an atmospheric visual, not a safety-critical forecast display.
+## Projects and factual accuracy
 
-## Publish to GitHub Pages
+The catalogue contains 51 project entries. Five entries have additional notes in `DEEP` and are highlighted on the home page. These are selected because the repository already contains additional notes, not because completion or success has been independently verified.
 
-From the project directory, initialize and push the repository (replace the URL only if using a different repository):
+Project statuses are not shown. Project cards show their existing category and short description. Technology tags, detailed build descriptions, lessons, next steps, screenshots and individual repository links are visibly marked as not provided until verified information is added to `PROJECT_DETAILS` in `js/data.js`.
 
-```bash
-git init -b main
-git add .
-git commit -m "Improve BerEalIzan portfolio"
-git remote add origin https://github.com/realizanbernie/ber-personal-portfolio.git
-git push -u origin main
-```
+The portfolio does not claim that planned architecture is a completed implementation. The project detail page separates existing notes from missing information.
 
-If the repository already has a Git remote and history, use instead:
+## Search and category filters
 
-```bash
-git add .
-git commit -m "Improve BerEalIzan portfolio"
-git push origin main
-```
+On the Projects page, search text and category selection are combined. Both are stored in the URL query string:
 
-On GitHub, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. In **Settings → Actions → General**, allow actions and reusable workflows. The workflow uses the repository-scoped `pages: write` and `id-token: write` permissions declared in its YAML. Open **Actions** and confirm the deployment workflow completes successfully.
+- `?q=router`
+- `?category=Networking+and+telecommunications`
+- Both can be used together.
 
-For this repository, the expected URL is:
+Use the **Clear filters** control to remove both filters.
 
-`https://realizanbernie.github.io/ber-personal-portfolio/`
+## Experiments / Lab Log
 
-A successful workflow is not proof by itself that every browser feature works; open the published URL and test it on a phone as well.
+The Lab Log reads entries from `LAB_LOG` in `js/data.js`. Each entry uses:
 
-## Existing content and accuracy
+- `date`
+- `question`
+- `method`
+- `result`
 
-The project names, categories, descriptions, existing project notes, personal biography, learning/experience descriptions, research ideas and recognition wording from the supplied archive are retained. Existing empty email and social link values remain empty. Project statuses remain `Status not yet verified`; no completion claims, credentials or contact details have been added.
+The list is intentionally empty until real experiment notes are provided. No dates or results are fabricated.
 
-## Accessibility and motion
+## Theme and optional weather sky
 
-The site supports keyboard navigation, visible focus, semantic buttons and dialog semantics. The carousel can be controlled by arrow buttons, keyboard arrows and pointer/touch drag; tapping a card opens its detail panel. Hover, focus and touch pause the automatic drift. Reduced-motion preferences disable automatic carousel movement and decorative animation. Animations are paused when the document becomes hidden.
+Dark/light theme is available from the header. The atmospheric sky uses browser geolocation only after the visitor accepts the browser permission prompt. If permission is declined or unavailable, the page uses the device's local time for a non-location-based sky. When enabled, coordinates are sent directly to Open-Meteo to retrieve current weather code and day/night state. They are held in page memory only and refreshed every 15 minutes while the page is visible. Weather is decorative and is not a safety-critical forecast.
 
-## Test notes
+## Accessibility and responsive behavior
 
-The delivery was checked for archive contents, JavaScript syntax and required deployment/configuration files. Browser-specific geolocation, live Open-Meteo responses, screen-reader behavior and real-device touch/landscape rendering still require manual testing on the target browser/device.
+- Semantic links and buttons with visible keyboard focus
+- Mobile navigation with Escape and outside-click dismissal
+- Minimum touch target sizing
+- Reduced-motion support for decorative animations
+- Responsive CSS intended for 360px phones, 768px tablets and 1280px desktop layouts
+
+## GitHub Pages deployment
+
+The workflow deploys the repository root directly. It does not run a framework build. It checks JavaScript syntax before uploading the static site.
+
+1. Open **Settings → Pages → Build and deployment**.
+2. Select **GitHub Actions** as the source.
+3. Push changes to `main` or run the workflow manually from Actions.
+4. Confirm the deployment job succeeds.
+
+Live site: https://realizanbernie.github.io/ber-personal-portfolio/
+
+## Validation
+
+Automated workflow checks cover JavaScript syntax and static deployment. Browser-level checks at 360px, 768px and 1280px, geolocation permission behavior, screen-reader interaction and social crawler compatibility should be verified in real browsers after deployment.
