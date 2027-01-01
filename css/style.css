@@ -373,3 +373,56 @@ main#app {
   .showcase-slides { min-height:300px; }
   .hero-bottomline { left:16px;right:16px; }
 }
+
+
+/* Circular brand lettering: text travels around the BER emblem as one continuous ring. */
+.art-caption-ring {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+  animation:brand-ring-spin 32s linear infinite;
+}
+.art-caption-ring text {
+  fill:var(--muted);
+  font:600 9.5px 'IBM Plex Mono',monospace;
+  letter-spacing:3px;
+}
+@keyframes brand-ring-spin { to { transform:rotate(360deg); } }
+/* Keep the first viewport composed: message and emblem share the visual weight. */
+@media (min-width:901px) {
+  .showcase-hero { min-height:min(650px,calc(100svh - 145px)); }
+  .showcase-copy { align-self:center; }
+  .showcase-art { width:min(100%,390px); }
+  .showcase-slides { min-height:clamp(285px,27vw,345px); }
+}
+@media (max-width:900px) {
+  .showcase-hero { gap:14px; }
+  .showcase-copy { order:1; }
+  .showcase-art { order:2; }
+}
+@media (max-width:560px) {
+  .showcase-hero {
+    min-height:0;
+    gap:10px;
+    padding:22px 18px 62px;
+    margin-bottom:42px;
+  }
+  .showcase-art {
+    width:min(42vw,166px);
+    max-width:166px;
+    margin:0 auto 2px;
+  }
+  .showcase-slides { min-height:clamp(260px,73vw,300px); }
+  .showcase-slide h1 { margin:10px 0 9px;font-size:clamp(2.65rem,11.8vw,3.5rem); }
+  .showcase-slide h2 { font-size:1.05rem;line-height:1.3;margin-bottom:8px; }
+  .showcase-slide p { font-size:.92rem;line-height:1.5; }
+  .showcase-pagination { margin-top:14px; }
+  .hero-actions { margin:14px 0 4px; }
+  .art-caption-ring text { font-size:10px;letter-spacing:2.5px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .art-caption-ring { animation:none!important; }
+}
