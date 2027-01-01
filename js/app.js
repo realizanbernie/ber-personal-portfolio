@@ -92,8 +92,6 @@ function setMenuOpen(open){
   nav.classList.toggle('open',open);
   menuButton.setAttribute('aria-expanded',String(open));
   menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-  if(matchMedia('(max-width: 1080px)').matches) nav.style.display=open?'grid':'none';
-  else nav.style.removeProperty('display');
 }
 menuButton.addEventListener('click',event=>{
   event.preventDefault();
@@ -114,7 +112,6 @@ document.addEventListener('keydown',event=>{
 });
 window.addEventListener('resize',()=>{
   if(!matchMedia('(max-width: 1080px)').matches){nav.style.removeProperty('display');nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}
-  else if(!nav.classList.contains('open'))nav.style.display='none';
 });
 $('#back-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 const root=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme: light)');
