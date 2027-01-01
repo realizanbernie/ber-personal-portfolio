@@ -114,7 +114,44 @@ body[data-weather="thunderstorm"] #lightning { animation:lightning 8s linear inf
 @keyframes snow-fall { to { background-position:47px 530px,83px 910px; } }
 @keyframes fog-shift { to { transform:translateX(7%); opacity:.45; } }
 @keyframes lightning { 0%,94%,96%,98%,100% { opacity:0; } 95%,97% { opacity:.2; } }
-@media (max-width:1080px) { .header-inner { min-height:68px; flex-wrap:wrap; } .menu-button { display:grid; } nav { display:none; order:4; width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); padding:4px 0 12px; } nav.open { display:grid; } nav a { justify-content:center; } }
+@media (max-width:1080px) {
+  .header-inner { position:relative; min-height:68px; flex-wrap:nowrap; }
+  .menu-button { display:grid; }
+  nav {
+    position:absolute;
+    top:calc(100% + 10px);
+    right:0;
+    z-index:30;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:min(420px,calc(100vw - 28px));
+    max-height:min(72vh,560px);
+    overflow:auto;
+    padding:12px;
+    gap:6px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:color-mix(in srgb,var(--surface-strong) 94%,transparent);
+    box-shadow:0 20px 55px rgba(0,0,0,.28);
+    backdrop-filter:blur(22px);
+    transform:translate3d(14px,-10px,0) scale(.97);
+    transform-origin:top right;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s;
+  }
+  nav.open {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translate3d(0,0,0) scale(1);
+  }
+  nav a { justify-content:flex-start; min-height:46px; padding:10px 12px; }
+}
+@media (max-width:560px) {
+  nav { grid-template-columns:1fr; width:min(340px,calc(100vw - 28px)); }
+}
 @media (max-width:560px) { .site-width { width:calc(100% - 28px); } main { padding-top:34px; } .header-inner { gap:8px; } nav { grid-template-columns:repeat(2,minmax(0,1fr)); } .carousel-card { width:238px; min-height:210px; } .detail-panel { padding:24px 20px; } .site-footer { align-items:flex-start; flex-direction:column; } }
 @media (orientation:landscape) and (max-height:520px) { main { padding-top:25px; } .header-inner { min-height:60px; } nav a { min-height:40px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } .carousel-track { transform:none!important; } }
@@ -169,4 +206,11 @@ main#app {
     padding-top: 32px;
     padding-bottom: 48px;
   }
+}
+
+/* Refined mobile menu button feedback. */
+.menu-button { transition:transform .22s ease,border-color .22s ease,background .22s ease; }
+.menu-button[aria-expanded="true"] { border-color:var(--gold); background:var(--surface); transform:rotate(90deg); }
+@media (prefers-reduced-motion:reduce) {
+  nav,.menu-button { transition:none!important; }
 }
