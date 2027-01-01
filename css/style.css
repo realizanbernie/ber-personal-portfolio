@@ -498,3 +498,82 @@ body[data-weather="cloudy"]::before,body[data-weather="fog"]::before,body[data-w
 }
 
 body > header,body > main,body > footer { position:relative;z-index:1; }
+
+
+/* Step 1 — calm science-lab console hero and project cards. */
+.hero-console {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(250px,.92fr);
+  align-items:center;
+  gap:clamp(28px,5vw,72px);
+  min-height:min(600px,calc(100svh - 190px));
+  padding:clamp(28px,5vw,68px);
+  margin:0 0 clamp(54px,8vh,92px);
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid var(--line);
+  border-radius:26px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--surface-strong) 96%,transparent),color-mix(in srgb,var(--surface) 88%,transparent));
+  box-shadow:var(--shadow);
+}
+.hero-console:before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 80% 50%,var(--weather-glow),transparent 45%);
+}
+.hero-console-copy { max-width:650px; }
+.hero-console h1 { max-width:12ch;margin:10px 0 22px;font-size:clamp(3.2rem,7vw,6.2rem);line-height:.98;letter-spacing:-.075em; }
+.hero-console h1 span { color:var(--gold); }
+.hero-lede { max-width:56ch;font-size:clamp(1.08rem,1.7vw,1.28rem);line-height:1.7; }
+.hero-actions { margin:28px 0 36px; }
+.hero-actions .btn { min-width:138px; }
+.hero-meta { display:flex;flex-wrap:wrap;gap:10px 22px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font:500 10px/1.5 'IBM Plex Mono',monospace;letter-spacing:.1em; }
+.hero-meta span:first-child { display:flex;align-items:center;gap:8px; }
+.hero-meta i { width:7px;height:7px;border-radius:50%;background:#70b99a;box-shadow:0 0 12px #70b99a; }
+.hero-console-art { position:relative;justify-self:center;width:min(100%,390px);aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 26%,var(--line));border-radius:24px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 85%,transparent),transparent); }
+.console-grid { position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;opacity:.38;mask-image:radial-gradient(circle,black,transparent 78%); }
+.console-orbit { position:absolute;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);border-radius:50%; }
+.orbit-a { width:72%;animation:console-rotate 36s linear infinite; }
+.orbit-b { width:48%;border-style:dashed;opacity:.7;animation:console-rotate 48s linear infinite reverse; }
+.console-chip { z-index:1;width:34%;aspect-ratio:1;display:grid;align-content:center;justify-items:center;gap:5px;border:1px solid var(--gold);border-radius:24px;background:var(--surface-strong);box-shadow:0 0 48px var(--weather-glow);transform:rotate(-7deg); }
+.console-chip span { color:var(--gold);font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.1em; }
+.console-chip small { color:var(--muted);font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.13em; }
+.console-node { position:absolute;width:10px;height:10px;border:2px solid var(--gold);border-radius:50%;background:var(--surface-strong);box-shadow:0 0 16px var(--weather-glow); }
+.console-node.node-a { top:14%;left:49%; }.console-node.node-b { right:14%;top:48%; }.console-node.node-c { bottom:16%;left:22%; }
+.console-readout { position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.08em; }
+.project-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; }
+.project-card { min-width:0;display:flex;flex-direction:column;align-items:flex-start;min-height:240px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-decoration:none;box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s ease,background .25s ease; }
+.project-card:hover { transform:translateY(-4px);border-color:var(--gold); }
+.project-card-kicker { color:var(--gold);font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase; }
+.project-card h3 { margin:16px 0 8px;font-size:1.12rem; }
+.project-card p { margin-bottom:18px;font-size:.93rem; }
+.project-tags { display:flex;flex-wrap:wrap;gap:6px;margin-top:auto; }
+.tag { padding:4px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:10px; }
+.tag-placeholder { border-style:dashed; }
+.project-card-link,.text-link { margin-top:18px;color:var(--gold);font-size:12px;font-weight:700; }
+.section-more { margin:22px 0 0; }
+.lab-preview { display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(24px,4vw,42px);margin-bottom:38px;border:1px solid var(--line);border-radius:20px;background:var(--surface); }
+.lab-preview h2 { margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.25rem); }
+.lab-preview p:not(.eyebrow) { margin:0; }
+.lab-preview .btn { flex:0 0 auto; }
+@keyframes console-rotate { to { transform:rotate(360deg); } }
+@media (max-width:900px) {
+  .hero-console { grid-template-columns:1fr;min-height:0;gap:30px; }
+  .hero-console-art { width:min(72vw,320px); }
+  .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:560px) {
+  .hero-console { padding:24px 20px;gap:24px;border-radius:20px; }
+  .hero-console h1 { font-size:clamp(3rem,13vw,4.2rem); }
+  .hero-lede { font-size:1rem;line-height:1.6; }
+  .hero-actions { display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:22px 0 26px; }
+  .hero-actions .btn { min-width:0;padding-inline:10px; }
+  .hero-meta { font-size:8px; }
+  .hero-console-art { width:min(100%,260px); }
+  .project-grid { grid-template-columns:1fr;gap:12px; }
+  .project-card { min-height:0;padding:20px; }
+  .lab-preview { align-items:flex-start;flex-direction:column;gap:18px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .console-orbit,.project-card { animation:none!important;transition:none!important; }
+}
