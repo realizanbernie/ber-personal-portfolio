@@ -111,7 +111,7 @@ document.addEventListener('keydown',event=>{
   }
 });
 window.addEventListener('resize',()=>{
-  if(!matchMedia('(max-width: 1080px)').matches){nav.style.removeProperty('display');nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}
+  if(!matchMedia('(max-width: 1080px)').matches){nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}
 });
 $('#back-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 const root=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme: light)');
