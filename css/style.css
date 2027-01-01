@@ -120,3 +120,24 @@ body[data-weather="thunderstorm"] #lightning { animation:lightning 8s linear inf
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } .carousel-track { transform:none!important; } }
 
 body.is-hidden *,body.is-hidden *::before,body.is-hidden *::after { animation-play-state:paused!important; }
+
+
+/* Keep text contrast consistent in the light theme, regardless of sky/weather state. */
+:root.light body {
+  --text:#17212b;
+  --muted:#455565;
+  --surface:rgba(255,255,255,.78);
+  --surface-strong:#ffffff;
+  --line:rgba(22,38,52,.18);
+  --sky-top:#edf2f7;
+  --sky-bottom:#dce6ef;
+  --weather-glow:rgba(220,190,125,.22);
+}
+:root.light body[data-phase="day"] { --sky-top:#dcecf6; --sky-bottom:#f3f7fa; }
+:root.light body[data-phase="dusk"] { --sky-top:#e8dce8; --sky-bottom:#f2d9c9; }
+:root.light body[data-phase="night"] { --sky-top:#e3eaf3; --sky-bottom:#cbd8e6; }
+:root.light body[data-weather="cloudy"] { --sky-top:#dbe4ec; --sky-bottom:#cbd7e0; }
+:root.light body[data-weather="fog"] { --sky-top:#e6ebee; --sky-bottom:#d6dfe3; }
+:root.light body[data-weather="rain"] { --sky-top:#d2dfe9; --sky-bottom:#b9cbd9; }
+:root.light body[data-weather="thunderstorm"] { --sky-top:#cbd5e1; --sky-bottom:#aebdce; }
+:root.light body[data-weather="snow"] { --sky-top:#edf3f7; --sky-bottom:#dce8ef; }
