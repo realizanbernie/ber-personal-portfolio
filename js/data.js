@@ -1,5 +1,5 @@
 // Edit your contact details and projects here
-const EMAIL="realizanbernie6@gmail.com",LINKS={GitHub:"https://github.com/realizanbernie"};
+const EMAIL="",LINKS={GitHub:"https://github.com/realizanbernie"};
 const P=[];
 const add=(cat,s)=>s.split(';').forEach(x=>{const[n,d]=x.split('|');P.push({n,d,cat,status:'Status not yet verified'})});
 add('AI and intelligent systems','BER Terminal AI|AI help inside the terminal.;BER Local AI|Local language model experiments on own hardware.;BER AI Website Builder|Concept for AI-assisted site creation.;BER MindOS|Self-hosted personal productivity system.;BER FTTH AI Customer Support|Support assistant for fiber subscribers.;BER Mail Voice Assistant|Voice interaction with email.;BER AI Knowledge Base|Searchable technical knowledge.;BER AI Project Intelligence|Insight across project information.;BER AI Project Manager|AI-assisted planning and tracking.');
