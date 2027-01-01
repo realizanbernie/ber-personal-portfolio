@@ -110,6 +110,16 @@ const nav=$('#site-nav');
 nav.innerHTML=Object.keys(V).map(name=>`<a href="#${name}">${icon(iconPaths[name])}${name[0].toUpperCase()+name.slice(1)}</a>`).join('');
 $('#menu').innerHTML=icon('M4 6h16M4 12h16M4 18h16');
 $('#menu').onclick=()=>{const open=nav.classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open));$('#menu').setAttribute('aria-label',open?'Close navigation':'Open navigation');};
+document.addEventListener('pointerdown',event=>{
+  if(!nav.classList.contains('open'))return;
+  if(nav.contains(event.target)||$('#menu').contains(event.target))return;
+  nav.classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').setAttribute('aria-label','Open navigation');
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&nav.classList.contains('open')){
+    nav.classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').setAttribute('aria-label','Open navigation');$('#menu').focus();
+  }
+});
 $('#back-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 const root=document.documentElement,systemTheme=matchMedia('(prefers-color-scheme: light)');
 let storedTheme=null;try{storedTheme=localStorage.getItem('berealizan-theme');}catch{}
