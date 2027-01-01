@@ -30,7 +30,6 @@ const iconPaths = {
 const H = (title, content) => `<h1>${title}</h1>${content}`;
 const V = {
   home: () => H('BerEalIzan', `<p class="eyebrow">Independent technology exploration</p><p class="hero-copy">Exploring systems. Engineering possibilities. Building what comes next. I explore where software, networking, AI, infrastructure and hardware meet, and turn ideas into practical systems.</p><div class="hero-actions"><a class="btn primary" href="#projects">Explore my projects</a><a class="btn subtle" href="#journey">Discover my journey</a><a class="btn subtle" href="#contact">Contact me</a></div>
-    <section class="weather-panel" aria-label="Local weather and time"><div class="weather-main"><span class="weather-symbol" id="weather-symbol" aria-hidden="true">☾</span><div class="weather-copy"><strong id="weather-time">--:--</strong><span id="weather-summary">Device local time · Clear sky fallback</span></div></div><div class="weather-controls"><button id="use-weather" type="button">Use my weather</button><button id="refresh-weather" type="button" class="subtle">Refresh</button></div><div class="weather-note" id="weather-note">Weather is off until you choose to share your location. If enabled, coordinates are sent to Open-Meteo and are not stored by this site. <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather data by Open-Meteo</a>.</div></section>
     <h2>Featured projects and topics</h2><p>Explore a selection of projects and technical areas. Tap a card to open its details.</p>
     <section class="carousel-shell is-paused" id="feature-carousel" aria-label="Featured projects and topics carousel"><div class="carousel-track" id="carousel-track"></div></section>
     <div class="carousel-controls" aria-label="Carousel controls"><button id="carousel-prev" type="button" aria-label="Previous cards">←</button><button id="carousel-next" type="button" aria-label="Next cards">→</button><button id="carousel-pause" class="pause-control" type="button" aria-pressed="true">Play carousel</button></div>
@@ -122,53 +121,44 @@ systemTheme.addEventListener?.('change',event=>{if(storedTheme===null)setTheme(e
 $('#theme').onclick=()=>{const light=!root.classList.contains('light');setTheme(light);storedTheme=light?'light':'dark';try{localStorage.setItem('berealizan-theme',storedTheme);}catch{}};
 $('#stars').innerHTML=Array.from({length:70},(_,index)=>`<i style="left:${(index*37)%100}%;top:${(index*61)%100}%;animation-delay:-${(index%9)*.37}s"></i>`).join('');
 
-// Weather: no location request is made until the visitor activates the button.
-const WEATHER={0:['Clear sky','☀'],1:['Mainly clear','🌤'],2:['Partly cloudy','⛅'],3:['Overcast','☁'],45:['Fog','🌫'],48:['Depositing rime fog','🌫'],51:['Light drizzle','🌦'],53:['Drizzle','🌦'],55:['Dense drizzle','🌧'],56:['Freezing drizzle','🌧'],57:['Dense freezing drizzle','🌧'],61:['Slight rain','🌧'],63:['Rain','🌧'],65:['Heavy rain','🌧'],66:['Freezing rain','🌧'],67:['Heavy freezing rain','🌧'],71:['Slight snow','🌨'],73:['Snow','🌨'],75:['Heavy snow','❄'],77:['Snow grains','❄'],80:['Rain showers','🌦'],81:['Rain showers','🌧'],82:['Violent rain showers','🌧'],85:['Snow showers','🌨'],86:['Heavy snow showers','❄'],95:['Thunderstorm','⛈'],96:['Thunderstorm with hail','⛈'],99:['Severe thunderstorm with hail','⛈']};
-let weatherEnabled=false,weatherCoords=null,weatherRefresh=null,weatherClockOffsetMs=0;
-const timeFormatter=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+// Weather background: ask for location permission on page opening.
+// If permission is declined or unavailable, use a device-time sky without blocking the portfolio.
+const WEATHER={0:'clear',1:'clear',2:'cloudy',3:'cloudy',45:'fog',48:'fog',51:'rain',53:'rain',55:'rain',56:'rain',57:'rain',61:'rain',63:'rain',65:'rain',66:'rain',67:'rain',71:'snow',73:'snow',75:'snow',77:'snow',80:'rain',81:'rain',82:'rain',85:'snow',86:'snow',95:'thunderstorm',96:'thunderstorm',99:'thunderstorm'};
+let weatherCoords=null,weatherRefresh=null;
 function setSky(condition,isDay,localHour=new Date().getHours()) {
   const phase=(localHour>=5&&localHour<7)||(localHour>=17&&localHour<20)?'dusk':(isDay?'day':'night');
   document.body.dataset.weather=condition;document.body.dataset.phase=phase;
 }
-function updateDeviceClock() {
-  if(weatherEnabled){const remoteNow=new Date(Date.now()+weatherClockOffsetMs);$('#weather-time')?.replaceChildren(document.createTextNode(timeFormatter.format(remoteNow)));}
-  else {$('#weather-time')?.replaceChildren(document.createTextNode(timeFormatter.format(new Date())));setSky('clear',new Date().getHours()>=6&&new Date().getHours()<18);}
+function weatherType(code){return WEATHER[code]||'cloudy';}
+function fallbackSky(){
+  const now=new Date();setSky('clear',now.getHours()>=6&&now.getHours()<18,now.getHours());
 }
-function weatherFallback(message='Using device local time and a clear sky.') {
-  weatherEnabled=false;weatherCoords=null;weatherClockOffsetMs=0;if(weatherRefresh){clearInterval(weatherRefresh);weatherRefresh=null;}
-  const now=new Date();$('#weather-symbol').textContent=now.getHours()>=6&&now.getHours()<18?'☀':'☾';$('#weather-summary').textContent='Clear sky · Device local time';$('#weather-note').innerHTML=`${escapeHTML(message)} Weather is not active. <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> is used only after you opt in.`;
-  $('#use-weather').textContent='Use my weather';setSky('clear',now.getHours()>=6&&now.getHours()<18);
-}
-function weatherType(code) {
-  if(code===0)return 'clear';if(code===1||code===2||code===3)return 'cloudy';if(code===45||code===48)return 'fog';if(code>=71&&code<=86)return 'snow';if(code>=95)return 'thunderstorm';if(code>=51&&code<=67||code>=80&&code<=82)return 'rain';return 'cloudy';
-}
-async function fetchWeather() {
+async function fetchWeather(){
   if(!weatherCoords)return;
   const {latitude,longitude}=weatherCoords;
-  try {
-    const url=`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}&current=temperature_2m,weather_code,is_day&timezone=auto`;
-    const response=await fetch(url,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Weather service unavailable');
-    const data=await response.json();const current=data.current;if(!current)throw new Error('Weather data unavailable');
-    const [condition,symbol]=WEATHER[current.weather_code]||['Current conditions', '☁'];
-    const localHour=Number(current.time.slice(11,13));
-    weatherClockOffsetMs=new Date(current.time).getTime()-Date.now();$('#weather-time').textContent=current.time.slice(11,16);$('#weather-symbol').textContent=symbol;
-    $('#weather-summary').textContent=`${Math.round(current.temperature_2m)}°C · ${condition}`;
-    $('#weather-note').innerHTML='Live weather is provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Your coordinates are sent to Open-Meteo to retrieve local conditions; this site does not store them.';
-    setSky(weatherType(current.weather_code),Boolean(current.is_day),localHour);
-  } catch(error) { weatherFallback('Could not retrieve weather. Using device local time and a clear sky.'); }
+  try{
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}&current=weather_code,is_day&timezone=auto`;
+    const response=await fetch(url,{headers:{Accept:'application/json'}});
+    if(!response.ok)throw new Error('Weather service unavailable');
+    const data=await response.json(),current=data.current;
+    if(!current)throw new Error('Weather data unavailable');
+    setSky(weatherType(current.weather_code),Boolean(current.is_day),Number(current.time.slice(11,13)));
+  }catch(error){fallbackSky();}
 }
-function requestWeather() {
-  if(!navigator.geolocation){weatherFallback('Location is not supported by this browser.');return;}
-  $('#use-weather').disabled=true;$('#weather-summary').textContent='Waiting for location permission…';
+function requestWeatherBackground(){
+  fallbackSky();
+  if(!navigator.geolocation)return;
   navigator.geolocation.getCurrentPosition(position=>{
-    weatherCoords={latitude:position.coords.latitude,longitude:position.coords.longitude};weatherEnabled=true;$('#use-weather').disabled=false;$('#use-weather').textContent='Weather enabled';
-    fetchWeather();if(weatherRefresh)clearInterval(weatherRefresh);weatherRefresh=setInterval(fetchWeather,15*60*1000);
-  },()=>{ $('#use-weather').disabled=false;weatherFallback('Location was denied or unavailable. Using device local time and a clear sky.'); },{enableHighAccuracy:false,timeout:12000,maximumAge:0});
+    weatherCoords={latitude:position.coords.latitude,longitude:position.coords.longitude};
+    fetchWeather();
+    if(weatherRefresh)clearInterval(weatherRefresh);
+    weatherRefresh=setInterval(fetchWeather,15*60*1000);
+  },()=>fallbackSky(),{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
 }
-document.addEventListener('click',event=>{
-  if(event.target.closest('#use-weather')) requestWeather();
-  if(event.target.closest('#refresh-weather')) { if(weatherEnabled) fetchWeather(); else updateDeviceClock(); }
+requestWeatherBackground();
+document.addEventListener('visibilitychange',()=>{
+  document.body.classList.toggle('is-hidden',document.hidden);
+  if(document.hidden&&weatherRefresh){clearInterval(weatherRefresh);weatherRefresh=null;}
+  else if(!document.hidden&&weatherCoords){fetchWeather();weatherRefresh=setInterval(fetchWeather,15*60*1000);}
 });
-updateDeviceClock();setInterval(updateDeviceClock,1000);
-document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('is-hidden',document.hidden);if(document.hidden&&weatherRefresh){clearInterval(weatherRefresh);weatherRefresh=null;}else if(!document.hidden&&weatherEnabled&&weatherCoords){fetchWeather();weatherRefresh=setInterval(fetchWeather,15*60*1000);}});
 window.addEventListener('hashchange',render);render();
