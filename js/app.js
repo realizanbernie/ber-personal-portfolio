@@ -29,12 +29,34 @@ const iconPaths = {
 };
 const H = (title, content) => `<h1>${title}</h1>${content}`;
 const V = {
-  home: () => H('BerEalIzan', `<p class="eyebrow">Independent technology exploration</p><p class="hero-copy">Exploring systems. Engineering possibilities. Building what comes next. I explore where software, networking, AI, infrastructure and hardware meet, and turn ideas into practical systems.</p><div class="hero-actions"><a class="btn primary" href="#projects">Explore my projects</a><a class="btn subtle" href="#journey">Discover my journey</a><a class="btn subtle" href="#contact">Contact me</a></div>
-    <h2>Featured projects and topics</h2><p>Explore a selection of projects and technical areas. Tap a card to open its details.</p>
+  home: () => `<section class="showcase-hero" id="showcase-hero" aria-label="BerEalIzan introduction">
+    <div class="showcase-copy">
+      <p class="eyebrow">Independent technology exploration</p>
+      <div class="showcase-slides" aria-live="polite">
+        <article class="showcase-slide is-active"><span class="slide-index">01 / 03</span><h1>BerEalIzan<span class="hero-period">.</span></h1><h2>Explore systems. Build possibilities.</h2><p>Software, networking, AI, infrastructure and hardware — connected through practical experiments.</p></article>
+        <article class="showcase-slide"><span class="slide-index">02 / 03</span><h1>Think in <em>systems.</em></h1><h2>Understand how technology connects.</h2><p>From Linux and routing to local AI and distributed devices, explore the architecture behind the tools.</p></article>
+        <article class="showcase-slide"><span class="slide-index">03 / 03</span><h1>Build what comes <em>next.</em></h1><h2>Ideas become working projects.</h2><p>Follow the experiments, engineering decisions and ongoing development behind the BER projects.</p></article>
+      </div>
+      <div class="hero-actions"><a class="btn primary" href="#projects">Explore my projects</a><a class="btn subtle" href="#journey">Discover my journey</a><a class="btn subtle" href="#contact">Contact me</a></div>
+      <div class="showcase-pagination" aria-label="Hero slides"><button type="button" data-slide="0" aria-label="Show slide 1" aria-current="true"></button><button type="button" data-slide="1" aria-label="Show slide 2"></button><button type="button" data-slide="2" aria-label="Show slide 3"></button></div>
+    </div>
+    <div class="showcase-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-core"><span>BER</span><small>ENGINEERING<br/>EXPLORATION</small></div><i class="node node-one"></i><i class="node node-two"></i><i class="node node-three"></i><i class="node node-four"></i><div class="art-caption">CONNECT · EXPLORE · BUILD</div></div>
+    <div class="hero-bottomline"><span>PHILIPPINES</span><span>INDEPENDENT TECHNOLOGY EXPLORATION</span><span>SCROLL TO EXPLORE ↓</span></div>
+  </section>
+  <section class="home-section">
+    <div class="section-heading"><p class="eyebrow">Selected work</p><h2>Featured projects and topics</h2><p>Explore a selection of projects and technical areas. Select a card to open its details.</p></div>
     <section class="carousel-shell" id="feature-carousel" aria-label="Featured projects and topics carousel"><div class="carousel-track" id="carousel-track"></div></section>
     <div class="carousel-controls" aria-label="Carousel controls"><button id="carousel-prev" type="button" aria-label="Previous cards">←</button><button id="carousel-next" type="button" aria-label="Next cards">→</button></div>
-    <h2>Explore the portfolio</h2><div class="grid">${topicCards.map(topic => `<a class="row" href="#projects" data-category="${escapeHTML(topic.cat)}">${icon(topic.art)}<b>${escapeHTML(topic.title)}</b><div>${escapeHTML(topic.desc)}</div></a>`).join('')}</div>
-    <h2>Featured projects</h2>${projectList(featured)}<h2>Philosophy</h2><p>I don't just want to use technology. I want to understand how it works, discover how systems connect, and build solutions that make technology more accessible and useful.</p>`),
+  </section>
+  <section class="home-section">
+    <div class="section-heading"><p class="eyebrow">Explore disciplines</p><h2>Where ideas connect</h2><p>A cross-disciplinary view of the technologies and systems being explored.</p></div>
+    <div class="grid topic-grid">${topicCards.map(topic => `<a class="row topic-tile" href="#projects" data-category="${escapeHTML(topic.cat)}">${icon(topic.art)}<b>${escapeHTML(topic.title)}</b><div>${escapeHTML(topic.desc)}</div><span class="tile-link">Explore area ↗</span></a>`).join('')}</div>
+  </section>
+  <section class="home-section">
+    <div class="section-heading"><p class="eyebrow">In development</p><h2>Featured projects</h2></div>${projectList(featured)}
+  </section>
+  <section class="closing-panel"><p class="eyebrow">The approach</p><h2>Understand. Connect. Build.</h2><p>I don't just want to use technology. I want to understand how it works, discover how systems connect, and build solutions that make technology more accessible and useful.</p><a class="btn primary" href="#journey">Explore the journey</a></section>`,
+
   about: () => H('About me', `<p>I'm BER, an independent technology enthusiast from the Philippines, born January 10, 2004. I explore Linux, networking, programming, AI, embedded computing and automation, and I like learning how the parts work together.</p><h2>Education</h2>${row('High school graduate','I briefly attended college (five days), then chose to learn independently through hands-on projects.')}<h2>How I learn and where I'm headed</h2><p>Curiosity, experiments, failure, troubleshooting and steady improvement. My direction is turning BER projects into practical tools that join these disciplines.</p>`),
   projects: () => H('Projects', `<div class="tools"><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"><select id="s" aria-label="Status"><option value="">All statuses</option>${['Completed','Working Prototype','In Development','Experimental','Research','Planned','Archived','Status not yet verified'].map(status => `<option>${status}</option>`).join('')}</select><button id="clear" type="button">Clear filters</button></div><div class="chips"><button data-c="">All (${P.length})</button>${CATS.map(category => `<button data-c="${escapeHTML(category)}">${escapeHTML(category)} (${P.filter(project => project.cat===category).length})</button>`).join('')}</div><p id="count" role="status" aria-live="polite"></p><div id="list"></div>`),
   expertise: () => H('Technical expertise', `<p>These are areas of study and use, not certified or expert ratings.</p>${rows(['Networking|MikroTik RouterOS, VLAN, PPPoE, RADIUS, FTTH, EPON/GPON concepts, multi-WAN, troubleshooting','Operating systems|Ubuntu, Linux, Termux, Armbian, Kali, ARM','Programming|Python, JavaScript, TypeScript, Node.js, React, FastAPI, Express','Databases|PostgreSQL, Prisma, Supabase','Infrastructure|Docker, Linux servers, SSH, Tailscale, Nginx','AI|Ollama, llama.cpp, local models, AI-assisted automation','Security|Nmap, discovery, firewall concepts, secure remote access, Linux security'])}`),
@@ -85,6 +107,33 @@ function renderCarousel() {
   shell.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();moveBy(event.key==='ArrowRight'?-306:306);const cards=[...track.querySelectorAll('.carousel-group:first-child .carousel-card')];const current=cards.indexOf(document.activeElement);cards[Math.max(0,Math.min(cards.length-1,current+(event.key==='ArrowRight'?1:-1)))].focus();}});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)pause();
 }
+
+function initShowcase(){
+  const hero=$('#showcase-hero');if(!hero)return;
+  const slides=[...hero.querySelectorAll('.showcase-slide')],dots=[...hero.querySelectorAll('[data-slide]')];
+  let active=0,timer=null;
+  const show=index=>{
+    active=(index+slides.length)%slides.length;
+    slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===active));
+    dots.forEach((dot,i)=>{if(i===active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
+  };
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+  const start=()=>{stop();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden)timer=setInterval(()=>show(active+1),7200);};
+  dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.slide));start();}));
+  hero.addEventListener('pointerenter',stop);hero.addEventListener('pointerleave',start);
+  hero.addEventListener('focusin',stop);hero.addEventListener('focusout',()=>setTimeout(()=>{if(!hero.matches(':focus-within'))start();},0));
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  show(0);start();
+}
+function initReveal(){
+  const items=app.querySelectorAll('.home-section,.section-heading,.row,.closing-panel,.showcase-hero');
+  items.forEach((item,index)=>{item.classList.add('reveal-item');item.style.setProperty('--reveal-delay',Math.min(index%6,5)*65+'ms');});
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(item=>item.classList.add('is-visible'));return;}
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+  }),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  items.forEach(item=>observer.observe(item));
+}
 function render() {
   closePanel();
   const hash=location.hash.slice(1)||'home'; const match=hash.match(/^project-(\d+)$/); const project=match&&P[Number(match[1])];
@@ -103,7 +152,8 @@ function render() {
   }
   document.querySelectorAll('[data-category]').forEach(link=>link.addEventListener('click',()=>{filters={q:'',c:link.dataset.category,s:''};}));
   if($('#copy')) $('#copy').onclick=()=>navigator.clipboard.writeText(EMAIL).then(()=>$('#ok').textContent='Copied',()=>$('#ok').textContent='Copy failed');
-  if(hash==='home')renderCarousel();
+  if(hash==='home'){renderCarousel();initShowcase();}
+  initReveal();
   app.focus({preventScroll:true}); window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 const nav=$('#site-nav');
