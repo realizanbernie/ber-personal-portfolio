@@ -635,3 +635,9 @@ body > header,body > main,body > footer { position:relative;z-index:1; }
   --text:#17212b;--muted:#344858;--surface:rgba(255,255,255,.88);--surface-strong:#fff;--line:rgba(20,40,55,.22);
   --sky-top:#d9e4ee;--sky-bottom:#c6d5e3;
 }
+
+/* BER emblem: keep the orbital rings static on desktop and mobile. */
+.console-orbit {
+  animation: none !important;
+  transform: none !important;
+}
