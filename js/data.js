@@ -1,54 +1,16 @@
-// Project inventory. Verify each status before changing it to a stronger claim.
-window.BER_PROJECTS = [
-["AI & intelligent systems","BER Terminal AI","AI assistance inside a terminal environment."],
-["AI & intelligent systems","BER Local AI","Local language-model runtime and API experiments."],
-["AI & intelligent systems","BER AI Website Builder","Concept for AI-assisted website creation."],
-["AI & intelligent systems","BER MindOS","Self-hosted personal productivity and knowledge platform."],
-["AI & intelligent systems","BER FTTH AI Customer Support","AI-assisted support concept for fiber subscribers."],
-["AI & intelligent systems","BER Mail Voice Assistant","Voice interaction concept for email notifications."],
-["AI & intelligent systems","BER AI Knowledge Base","Searchable technical knowledge system."],
-["AI & intelligent systems","BER AI Project Intelligence","Project information and insight concept."],
-["AI & intelligent systems","BER AI Project Manager","AI-assisted project planning concept."],
-["Networking & telecommunications","BER Independent PPPoE Platform","Independent subscriber access platform architecture."],
-["Networking & telecommunications","BER Automated PPPoE Policy Controller","Dynamic subscriber policy concept."],
-["Networking & telecommunications","BER FTTH Enterprise Infrastructure","Fiber network architecture and operations planning."],
-["Networking & telecommunications","BER Fiber Planner","FTTH planning and engineering software concept."],
-["Networking & telecommunications","BER Fiber Planner Studio","Visual fiber network planning project."],
-["Networking & telecommunications","BER PISO WIFI","Coin-operated Wi-Fi access project."],
-["Networking & telecommunications","BER Hotspot Management System","Hotspot user and voucher management concept."],
-["Networking & telecommunications","BER RADIUS Integration","Central authentication and accounting integration."],
-["Networking & telecommunications","BER Multi-WAN Automation","Managing multiple internet connections."],
-["Networking & telecommunications","BER Network Monitoring","Device and link visibility."],
-["Networking & telecommunications","BER ISP Caching Server","Local caching research for ISP environments."],
-["Networking & telecommunications","BER FTTH POS","Sales and billing concept for fiber services."],
-["Networking & telecommunications","BER Subscriber Management System","Subscriber records and service plans."],
-["Networking & telecommunications","BER Network Automation","Repeatable network configuration workflows."],
-["Operating systems & tools","BER COMMAND CENTER","Central technical operating environment concept."],
-["Operating systems & tools","BER Terminal Studio V2","Terminal-centered development workspace."],
-["Operating systems & tools","BER Ethical Network Suite","Tools for authorized network assessment."],
-["Operating systems & tools","BER Mobile Security Lab","Mobile security learning environment."],
-["Operating systems & tools","BER Termux Web IDE","Browser-based code editing on Termux."],
-["Operating systems & tools","BER System Management Automation","Automated system maintenance concepts."],
-["Software applications","BERCODE","Programming language and interpreter project."],
-["Software applications","BER LAN CHESS","Local-network multiplayer chess project."],
-["Software applications","BER Family Finance","Personal and family finance application concept."],
-["Software applications","NEXUS Library","Science and technology digital library project."],
-["Software applications","BER Network Broadcast","Messaging across a local network."],
-["Software applications","BER Project Management Platform","Project and task management application."],
-["Hardware & distributed computing","BER Portable Power Station","Compact portable power system design."],
-["Hardware & distributed computing","HONOR 200 + Orange Pi Distributed System","Cooperating phone and single-board computer concept."],
-["Hardware & distributed computing","BER Distributed System Monitoring Agent","Python agent concept for reporting node health."],
-["Hardware & distributed computing","Orange Pi One Server","Small ARM server experimentation."],
-["Hardware & distributed computing","ESP8266 Multi-Speaker Audio","Wireless speaker and microcontroller concept."],
-["Hardware & distributed computing","Four-Zone Wi-Fi Audio System","Independent audio zones over Wi-Fi."],
-["Hardware & distributed computing","BER Dual Orange Pi Controller","Coordinating two single-board computers."],
-["Hardware & distributed computing","Solar Power Infrastructure","Solar-powered computing and backup design."],
-["Cybersecurity & research","BER Network Scanner","Scanning networks you are authorized to test."],
-["Cybersecurity & research","BER Network Discovery Tool","Finding and mapping network devices."],
-["Cybersecurity & research","BER Penetration Testing Laboratory","Isolated security practice environment."],
-["Cybersecurity & research","BER Android Security Research","Android security learning and experiments."],
-["Cybersecurity & research","BER Linux Security Laboratory","Linux hardening and security practice."],
-["Cybersecurity & research","BER WireGuard Infrastructure","Private VPN connectivity."],
-["Cybersecurity & research","BER Tailscale Distributed Network","Remote access between personal devices."],
-["Cybersecurity & research","BER Unbound DNS Infrastructure","Self-managed DNS resolver experimentation."]
-].map(([category,name,description])=>({category,name,description,status:"Status not yet verified"}));
+// Edit your contact details and projects here
+const EMAIL="",LINKS={GitHub:"",LinkedIn:""}; // add your real accounts here
+const P=[];
+const add=(cat,s)=>s.split(';').forEach(x=>{const[n,d]=x.split('|');P.push({n,d,cat,status:'Status not yet verified'})});
+add('AI and intelligent systems','BER Terminal AI|AI help inside the terminal.;BER Local AI|Local language model experiments on own hardware.;BER AI Website Builder|Concept for AI-assisted site creation.;BER MindOS|Self-hosted personal productivity system.;BER FTTH AI Customer Support|Support assistant for fiber subscribers.;BER Mail Voice Assistant|Voice interaction with email.;BER AI Knowledge Base|Searchable technical knowledge.;BER AI Project Intelligence|Insight across project information.;BER AI Project Manager|AI-assisted planning and tracking.');
+add('Networking and telecommunications','BER Independent PPPoE Platform|Independent subscriber access platform.;BER Automated PPPoE Policy Controller|Dynamic subscriber policies.;BER FTTH Enterprise Infrastructure|Fiber network architecture.;BER Fiber Planner|FTTH planning and engineering calculations.;BER Fiber Planner Studio|Visual fiber network planner.;BER PISO WIFI|Coin-operated Wi-Fi access.;BER Hotspot Management System|Hotspot user management.;BER RADIUS Integration|Central authentication and accounting.;BER Multi-WAN Automation|Handling several internet links.;BER Network Monitoring|Device and link visibility.;BER ISP Caching Server|Caching to reduce upstream traffic.;BER FTTH POS|Billing and sales for fiber services.;BER Subscriber Management System|Subscriber records and plans.;BER Network Automation|Repeatable network configuration.');
+add('Operating systems and tools','BER COMMAND CENTER|Central technical operating environment.;BER Terminal Studio V2|Terminal-centered workspace.;BER Ethical Network Suite|Tools for authorized network assessment.;BER Mobile Security Lab|Mobile security study environment.;BER Termux Web IDE|Browser code editing on Termux.;BER System Management Automation|Automated system upkeep.');
+add('Software applications','BERCODE|Coding software project.;BER LAN CHESS|Multiplayer chess over a local network.;BER Family Finance|Household money tracking.;NEXUS Library|Science and technology digital library.;BER Network Broadcast|Messaging across a network.;BER Project Management Platform|Organizing projects and tasks.');
+add('Hardware and distributed computing','BER Portable Power Station|Portable power design.;HONOR 200 + Orange Pi Distributed System|Phone and single-board computer working together.;BER Distributed System Monitoring Agent|Python agent reporting node health.;Orange Pi One Server|Small ARM server.;ESP8266 Multi-Speaker Audio|Wireless speakers with microcontrollers.;Four-Zone Wi-Fi Audio System|Audio across four zones.;BER Dual Orange Pi Controller|Coordinating two boards.;Solar Power Infrastructure|Solar power for computing.');
+add('Cybersecurity and research','BER Network Scanner|Scanning networks you are authorized to test.;BER Network Discovery Tool|Finding devices on a network.;BER Penetration Testing Laboratory|Isolated practice lab.;BER Android Security Research|Study of Android security.;BER Linux Security Laboratory|Linux hardening practice.;BER WireGuard Infrastructure|Private VPN links.;BER Tailscale Distributed Network|Remote access between devices.;BER Unbound DNS Infrastructure|Own DNS resolver.');
+const DEEP={
+'BER Independent PPPoE Platform':['Goal: an independent PPPoE platform. Not production-ready.','Planned architecture: acceleration engine, RADIUS authentication, subscriber management, policy controller, web interface, MikroTik routing, ISP failover awareness.'],
+'BER COMMAND CENTER':['A concept for one technical operating environment.','Project, tool and file management, terminal integration, automation, guided execution, AI assistance, remote systems.'],
+'BER Local AI':['Local language model experimentation.','Termux, llama-server, local API, Python integration, local knowledge database, hybrid AI architecture.'],
+'BER Fiber Planner':['Fiber network planning and engineering software.','FTTH planning, topology, subscriber distribution, infrastructure visualization, calculations, mapping.'],
+'HONOR 200 + Orange Pi Distributed System':['A phone and affordable board as cooperating nodes.','Remote control, SSH, monitoring, device communication, distributed workloads.']};
