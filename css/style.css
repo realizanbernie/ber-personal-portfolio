@@ -805,3 +805,58 @@ body > header,body > main,body > footer { position:relative;z-index:1; }
 @media (max-width:420px) {
   #site-nav,#site-nav.open { width:min(320px,calc(100vw - 20px)); grid-template-columns:1fr; }
 }
+
+/* Definitive mobile menu state: CSS owns visibility; JS only toggles .open. */
+@media screen and (max-width:1080px) {
+  header { position:sticky!important; top:0; z-index:1000!important; overflow:visible!important; }
+  .header-inner { position:relative!important; display:flex!important; flex-wrap:nowrap!important; }
+  #site-nav {
+    position:absolute!important;
+    top:calc(100% + 10px)!important;
+    right:0!important;
+    left:auto!important;
+    z-index:1100!important;
+    display:none!important;
+    width:min(360px,calc(100vw - 28px))!important;
+    max-height:calc(100vh - 115px)!important;
+    overflow-y:auto!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-content:start!important;
+    gap:8px!important;
+    margin:0!important;
+    padding:12px!important;
+    border:1px solid var(--line)!important;
+    border-radius:16px!important;
+    background:var(--surface-strong)!important;
+    box-shadow:0 18px 48px rgba(0,0,0,.5)!important;
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transform:translateY(-6px)!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  #site-nav.open {
+    display:grid!important;
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    transform:translateY(0)!important;
+  }
+  #site-nav a {
+    display:flex!important;
+    min-width:0!important;
+    min-height:48px!important;
+    align-items:center!important;
+    padding:10px 12px!important;
+    color:var(--text)!important;
+    background:var(--surface)!important;
+    border:1px solid var(--line)!important;
+    border-radius:10px!important;
+    touch-action:manipulation!important;
+    pointer-events:auto!important;
+  }
+}
+@media screen and (max-width:420px) {
+  #site-nav { width:min(320px,calc(100vw - 20px))!important; grid-template-columns:1fr!important; }
+}
