@@ -658,3 +658,11 @@ body > header,body > main,body > footer { position:relative;z-index:1; }
 
 /* Keep both BER orbital rings static at every viewport size. */
 .hero-console-art .console-orbit { animation:none!important; transform:none!important; }
+
+/* Fail-open content visibility: never leave the portfolio hidden if a scroll observer stalls. */
+.reveal-item,
+.reveal-item.is-visible {
+  opacity:1!important;
+  transform:none!important;
+  visibility:visible!important;
+}
