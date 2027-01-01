@@ -618,3 +618,20 @@ body > header,body > main,body > footer { position:relative;z-index:1; }
   .lab-entry dl { grid-template-columns:1fr;gap:3px; }
   .lab-entry dd { margin-bottom:10px; }
 }
+
+
+/* Explicit foreground/background contrast across all atmospheric states. */
+:root:not(.light) body[data-phase="day"] { --sky-top:#29445b;--sky-bottom:#405d72;--text:#f5f7fa;--muted:#d2dce5;--surface:rgba(13,23,34,.86);--surface-strong:#172638;--line:rgba(230,239,248,.2); }
+:root:not(.light) body[data-phase="dusk"] { --sky-top:#28263e;--sky-bottom:#634c55;--text:#f5f6fa;--muted:#d8d4dc;--surface:rgba(18,22,34,.88);--surface-strong:#202438; }
+:root:not(.light) body[data-weather="cloudy"] { --sky-top:#263849;--sky-bottom:#354b5c; }
+:root:not(.light) body[data-weather="fog"] { --sky-top:#34434f;--sky-bottom:#4b5c67; }
+:root:not(.light) body[data-weather="rain"] { --sky-top:#172b3d;--sky-bottom:#2b4052; }
+:root:not(.light) body[data-weather="thunderstorm"] { --sky-top:#101a2b;--sky-bottom:#263449; }
+:root:not(.light) body[data-weather="snow"] { --sky-top:#2a4053;--sky-bottom:#40566a; }
+:root.light body[data-weather="cloudy"],:root.light body[data-weather="fog"],:root.light body[data-weather="snow"] {
+  --text:#17212b;--muted:#344858;--surface:rgba(255,255,255,.88);--surface-strong:#fff;--line:rgba(20,40,55,.22);
+}
+:root.light body[data-weather="rain"],:root.light body[data-weather="thunderstorm"],:root.light body[data-phase="night"] {
+  --text:#17212b;--muted:#344858;--surface:rgba(255,255,255,.88);--surface-strong:#fff;--line:rgba(20,40,55,.22);
+  --sky-top:#d9e4ee;--sky-bottom:#c6d5e3;
+}
