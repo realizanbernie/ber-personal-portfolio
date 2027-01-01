@@ -703,3 +703,40 @@ body > header,body > main,body > footer { position:relative;z-index:1; }
 @media (max-width:560px) {
   #site-nav { right:0; width:min(340px,calc(100vw - 28px)); }
 }
+
+/* Navigation expands inside the header instead of covering the page. */
+@media (max-width:1080px) {
+  .header-inner { flex-wrap:wrap; }
+  #site-nav,
+  #site-nav.open {
+    position:static;
+    inset:auto;
+    order:4;
+    flex:0 0 100%;
+    width:100%;
+    max-height:none;
+    overflow:visible;
+    display:none;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin:0 0 14px;
+    padding:12px;
+    transform:none;
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    background:var(--surface-strong);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 14px 36px rgba(0,0,0,.28);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  #site-nav.open { display:grid; }
+  #site-nav a { min-height:48px; color:var(--text); background:var(--surface); }
+}
+@media (max-width:560px) {
+  #site-nav,
+  #site-nav.open { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #site-nav a { padding:10px 8px; font-size:11px; }
+}
